@@ -73,8 +73,46 @@ diff site/data/stim-agreement.json out/stim-agreement.json
 
 The result, `out/stim-agreement.json`, must be identical to the published one.
 
+## Detector order on 512 shots
+
+A data-handling fault that a count of all detection events cannot see: the detector order reversed (detector i read
+as n − 1 − i). The total stays the same; the individual counts change. [tools/order_check.py](../tools/order_check.py)
+asks which statistics catch it on only 512 deployment shots compared with 20,000 nominal ones, Stim sampling rotated
+memories of distance 5, 7 and 9 (`rounds = d`, all four circuit-noise parameters at p). Each threshold is set at 1 %
+false alarms from 100 samples without the reversal. After the tools image is built (a few seconds to run):
+
+```sh
+docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/repo:ro -v "$PWD/out":/out \
+  -w /repo qcs-tools python tools/order_check.py /out
+diff site/data/detector-order-check.json out/detector-order-check.json
+```
+
+The result, [site/data/detector-order-check.json](../site/data/detector-order-check.json), must be identical (the
+samples are seeded). Share of 100 trials in which each statistic caught the reversal:
+
+| statistic, 512 shots against 20,000 nominal | d = 5, p = 0.3 % / 0.6 % | d = 7 | d = 9 |
+| --- | --- | --- | --- |
+| largest per-detector standardized difference | 13 % / 16 % | 4 % / 11 % | 7 % / 14 % |
+| largest per-round difference (detectors summed per round) | 48 % / 66 % | 77 % / 100 % | 100 % / 100 % |
+| first round minus final round, one contrast | 74 % / 98 % | 98 % / 100 % | 100 % / 100 % |
+| mean matching weight under the nominal error model | 2 % / 1 % | 1 % / 1 % | 1 % / 1 % |
+| with logical outcomes: decoded failures (PyMatching) | 100 % / 100 % | 100 % / 100 % | 100 % / 100 % |
+
+- The reversal swaps the first round's detectors with the final round's (built from the data-qubit measurements),
+  which fire at different rates: at d = 5, p = 0.6 %, about 34 times in 512 shots per detector in the first round,
+  42-45 in the middle rounds, 26 in the final round. The middle rounds land on rounds with nearly the same rates.
+- So the largest per-detector difference, taken over 120-720 detectors, rarely sees it; the per-round sums do, and
+  the single first-minus-final contrast best. The matching weight does not: the reversal maps the matching graph
+  nearly onto itself.
+- With outcomes, the nominal decoder settles it: at d = 5, p = 0.6 %, about 12 decoded failures in 512 shots become
+  about 197.
+- On the same 512 shots read both ways, comparing counts for equality catches it at once: 114 of the 120 detector
+  counts change at d = 5, p = 0.6 %.
+- A reversed bit order within the bytes of shot-packed records (how QxStab writes its samples) permutes shots, not
+  detectors: with a multiple of 8 shots no count changes, and none of these statistics can see it, nor need to.
+
 ## Tested
 
 From the repository on 15 November 2026, aarch64 (Cortex-X925 and Cortex-A725), with the images above: all 21 rows
 equal to the published ones in every column but the two timings; the chart and the exact tests identical; steps 1 and 2 in 4.5 and 2
-minutes.
+minutes. The detector-order check added on 8 December 2026, run in the same tools image.

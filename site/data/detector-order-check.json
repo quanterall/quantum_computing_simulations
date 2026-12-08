@@ -1,0 +1,190 @@
+{
+ "what": "a reversed detector order in 512 deployment shots against 20,000 nominal shots: the share of 100 trials in which each statistic exceeds its 1 % false-alarm threshold",
+ "stim": "1.16.0",
+ "pymatching": "2.4.0",
+ "trials": 100,
+ "shots": 512,
+ "reference_shots": 20000,
+ "rows": [
+  {
+   "d": 5,
+   "p": 0.003,
+   "detectors": 120,
+   "caught": {
+    "per_detector_max_z": 0.13,
+    "per_round_max_z": 0.48,
+    "first_minus_final_round": 0.74,
+    "mean_matching_weight": 0.02
+   },
+   "with_outcomes": {
+    "decoded_failures_nominal_mean": 1.58,
+    "decoded_failures_reversed_mean": 133.34,
+    "caught": 1.0
+   },
+   "same_shots": {
+    "detector_counts_changed": 108,
+    "total_changed": false,
+    "mean_firings_per_detector_by_round": [
+     19.8,
+     23.2,
+     21.1,
+     21.3,
+     22.7,
+     14.5
+    ]
+   }
+  },
+  {
+   "d": 5,
+   "p": 0.006,
+   "detectors": 120,
+   "caught": {
+    "per_detector_max_z": 0.16,
+    "per_round_max_z": 0.66,
+    "first_minus_final_round": 0.98,
+    "mean_matching_weight": 0.01
+   },
+   "with_outcomes": {
+    "decoded_failures_nominal_mean": 11.71,
+    "decoded_failures_reversed_mean": 197.46,
+    "caught": 1.0
+   },
+   "same_shots": {
+    "detector_counts_changed": 114,
+    "total_changed": false,
+    "mean_firings_per_detector_by_round": [
+     33.6,
+     42.0,
+     43.3,
+     44.8,
+     43.2,
+     25.9
+    ]
+   }
+  },
+  {
+   "d": 7,
+   "p": 0.003,
+   "detectors": 336,
+   "caught": {
+    "per_detector_max_z": 0.04,
+    "per_round_max_z": 0.77,
+    "first_minus_final_round": 0.98,
+    "mean_matching_weight": 0.01
+   },
+   "with_outcomes": {
+    "decoded_failures_nominal_mean": 0.81,
+    "decoded_failures_reversed_mean": 194.78,
+    "caught": 1.0
+   },
+   "same_shots": {
+    "detector_counts_changed": 308,
+    "total_changed": false,
+    "mean_firings_per_detector_by_round": [
+     18.1,
+     24.5,
+     24.9,
+     23.8,
+     24.7,
+     24.7,
+     24.1,
+     15.2
+    ]
+   }
+  },
+  {
+   "d": 7,
+   "p": 0.006,
+   "detectors": 336,
+   "caught": {
+    "per_detector_max_z": 0.11,
+    "per_round_max_z": 1.0,
+    "first_minus_final_round": 1.0,
+    "mean_matching_weight": 0.01
+   },
+   "with_outcomes": {
+    "decoded_failures_nominal_mean": 9.54,
+    "decoded_failures_reversed_mean": 240.93,
+    "caught": 1.0
+   },
+   "same_shots": {
+    "detector_counts_changed": 330,
+    "total_changed": false,
+    "mean_firings_per_detector_by_round": [
+     34.8,
+     45.5,
+     47.4,
+     45.9,
+     48.1,
+     47.5,
+     47.7,
+     28.2
+    ]
+   }
+  },
+  {
+   "d": 9,
+   "p": 0.003,
+   "detectors": 720,
+   "caught": {
+    "per_detector_max_z": 0.07,
+    "per_round_max_z": 1.0,
+    "first_minus_final_round": 1.0,
+    "mean_matching_weight": 0.01
+   },
+   "with_outcomes": {
+    "decoded_failures_nominal_mean": 0.3,
+    "decoded_failures_reversed_mean": 228.73,
+    "caught": 1.0
+   },
+   "same_shots": {
+    "detector_counts_changed": 674,
+    "total_changed": false,
+    "mean_firings_per_detector_by_round": [
+     18.1,
+     26.3,
+     24.3,
+     25.1,
+     25.2,
+     26.8,
+     26.6,
+     24.9,
+     24.4,
+     15.2
+    ]
+   }
+  },
+  {
+   "d": 9,
+   "p": 0.006,
+   "detectors": 720,
+   "caught": {
+    "per_detector_max_z": 0.14,
+    "per_round_max_z": 1.0,
+    "first_minus_final_round": 1.0,
+    "mean_matching_weight": 0.01
+   },
+   "with_outcomes": {
+    "decoded_failures_nominal_mean": 8.09,
+    "decoded_failures_reversed_mean": 253.22,
+    "caught": 1.0
+   },
+   "same_shots": {
+    "detector_counts_changed": 704,
+    "total_changed": false,
+    "mean_firings_per_detector_by_round": [
+     36.2,
+     49.1,
+     48.2,
+     48.3,
+     48.0,
+     49.6,
+     49.6,
+     48.5,
+     48.0,
+     30.5
+    ]
+   }
+  }
+ ]
+}
