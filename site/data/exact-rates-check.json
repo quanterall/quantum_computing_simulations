@@ -1,0 +1,55 @@
+{
+ "what": "PQCF's exact detector statistics of surface_d5_p006.dem against 400000 Stim shots of the same circuit: the largest standardised difference over the detectors, the total, and the rates per round",
+ "stim": "1.16.0",
+ "shots": 400000,
+ "detectors": 120,
+ "per_detector": {
+  "max_abs_z": 3.063,
+  "mean_z": -0.056,
+  "expected_max_of_n_normals": 2.9
+ },
+ "total_detection_events": {
+  "exact": 9.817250651431,
+  "sampled": 9.814777,
+  "sampled_sd": 0.004733,
+  "difference_in_sd": -0.52
+ },
+ "rate_by_round": [
+  {
+   "round": 0,
+   "detectors": 12,
+   "exact": 0.06588,
+   "sampled": 0.065679
+  },
+  {
+   "round": 1,
+   "detectors": 24,
+   "exact": 0.087252,
+   "sampled": 0.08716
+  },
+  {
+   "round": 2,
+   "detectors": 24,
+   "exact": 0.087252,
+   "sampled": 0.087335
+  },
+  {
+   "round": 3,
+   "detectors": 24,
+   "exact": 0.087252,
+   "sampled": 0.087307
+  },
+  {
+   "round": 4,
+   "detectors": 24,
+   "exact": 0.087252,
+   "sampled": 0.087191
+  },
+  {
+   "round": 5,
+   "detectors": 12,
+   "exact": 0.054209,
+   "sampled": 0.054232
+  }
+ ]
+}

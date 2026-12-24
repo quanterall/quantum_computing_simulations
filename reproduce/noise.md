@@ -202,8 +202,60 @@ Share of 100 trials assigned to the parameter that was actually raised, over the
   model each profile can be computed exactly instead, which would remove this part of the noise and the bisection
   with it.
 
+## Exact rates instead of a sample
+
+Every comparison above measures deployment shots against 20,000 nominal shots, so the reference carries its own
+sampling noise, which is of the size of the smallest faults these tests are meant to catch. Under the error model
+the nominal rates are not statistics at all. For independent error mechanisms, each flipping a set of detectors with
+probability p_e, a detector fires with probability (1 - Π(1 - 2p_e))/2 over the mechanisms that flip it, and the
+pairs and the expected total follow the same way. [tools/dem_export.py](../tools/dem_export.py) writes the model of
+the distance-5 memory at p = 0.6 % as Stim's flattened text, and PQCF reads it and computes those probabilities in
+exact rationals:
+
+```sh
+docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/repo:ro -v "$PWD/out":/out \
+  -w /repo qcs-tools python tools/dem_export.py /out 5 0.006
+diff site/data/surface_d5_p006.dem out/surface_d5_p006.dem
+# PQCF, branch qec/detector-rates (pq_qec, pq_lean:detector_rate/2); examples/lean/REPRODUCE.md there has the images
+git clone -b qec/detector-rates https://github.com/quanterall/pqcf.git ../pqcf
+cp site/data/surface_d5_p006.dem ../pqcf/examples/lean/data/
+(cd ../pqcf && LEAN_CHECK_SRC=../erlang-lean4 DEMO=detector_rates sh examples/lean/run.sh)
+```
+
+The model is [site/data/surface_d5_p006.dem](../site/data/surface_d5_p006.dem), 120 detectors and 1677 error
+mechanisms, and the result is
+[site/data/exact-detector-rates.json](../site/data/exact-detector-rates.json): every detector's firing probability,
+the expected detection events per shot and the per-round sums. PQCF reads the probabilities as the decimals the file
+is written with, so what it computes belongs to exactly this model, and it writes the arithmetic as Lean 4
+statements that lean-check checks: valid for a detector with 3 mechanisms, for the one with 80, and for the total of
+all 120 rates, while a rate altered by 1e-9 is invalid.
+
+Nothing in those numbers was sampled, so [tools/exact_rates_check.py](../tools/exact_rates_check.py) compares them
+with 400,000 Stim shots of the same circuit
+([site/data/exact-rates-check.json](../site/data/exact-rates-check.json)):
+
+```sh
+docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/repo:ro -v "$PWD/out":/out \
+  -w /repo qcs-tools python tools/exact_rates_check.py /out
+diff site/data/exact-rates-check.json out/exact-rates-check.json
+```
+
+| detection rate per detector | round 0 | rounds 1-4 | round 5 |
+| --- | --- | --- | --- |
+| exact, from the error model | 0.065880 | 0.087252 | 0.054209 |
+| 400,000 Stim shots | 0.065679 | 0.087160-0.087335 | 0.054232 |
+
+- Over the 120 detectors the largest standardised difference is 3.06, where the expected maximum of 120 standard
+  normals is about 2.9, and the mean is −0.06. The exact total of 9.817251 detection events per shot sits 0.52
+  standard deviations from the sampled 9.814777.
+- What it buys the tests above: a reference with no sampling noise, which matters where they are weakest, at a
+  readout change of about 1.25 p; and the variance of the total, which the pair probabilities give in the same
+  arithmetic, so a threshold can come from the model rather than from 100 nominal samples.
+- What it does not cover: that the circuit's noise is this set of mechanisms with these probabilities is Stim's
+  statement. The certificate covers the step from the mechanism list to the rate.
+
 ## Tested
 
 From the repository on 15 November 2026, aarch64 (Cortex-X925 and Cortex-A725), with the images above: all 21 rows
 equal to the published ones in every column but the two timings; the chart and the exact tests identical; steps 1 and 2 in 4.5 and 2
-minutes. The detector-order check added on 8 December 2026 and the relabeling-against-readout and per-round-profile checks on 24 December 2026, all run in the same tools image.
+minutes. The detector-order check added on 8 December 2026 and the relabeling-against-readout, per-round-profile and exact-rate checks on 24 December 2026, all run in the same tools image (the exact rates themselves in PQCF, with lean-check).
