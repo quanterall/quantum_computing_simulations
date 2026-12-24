@@ -60,7 +60,47 @@ Run it with **bash**: under `sh` the counts at the end come out as 0.
   `curl 'https://quanterall.com/quantum/bell?shots=1024&seed=42'` against your
   `curl 'http://127.0.0.1:8080/quantum/bell?shots=1024&seed=42'`. The page's "Reproduce this" box lists more.
 
+## Exact probabilities
+
+The demos' outcome probabilities are mathematics, not measurement, and the page above checks the two engines against
+each other. PQCF computes them instead: in exact arithmetic over ℚ(i)[√2], where every entry of these circuits'
+gate set lives, with Lean 4 checking both the run gate by gate and the probability that follows from the amplitudes
+(branch `qec`-stacked `demos/exact-probabilities`: `pq_qubit`, `pq_lean:qubit_probability/4`, decision record Q3;
+`examples/lean/REPRODUCE.md` there has the run and the verdicts).
+
+| demo | outcome | exact probability |
+| --- | --- | --- |
+| Bell pair | 00, 11 | 1/2 each, and zero for 01 and 10 |
+| Grover, two qubits, marking \|11⟩ | 11 | 1, and zero for the rest: one iteration finds it with certainty |
+| Shor, N = 15, a = 7 | counting register 000, 010, 001, 011 | 1/4 each, zero for the other four: k ∈ {0, 2, 4, 6}, the period 4, and so 15 = 3 × 5 |
+
+The values are [site/data/demo-exact-probabilities.json](../site/data/demo-exact-probabilities.json), written by
+PQCF. [tools/demo_exact_check.py](../tools/demo_exact_check.py) compares them with the NumPy engine:
+
+```sh
+docker build -t quanterall-qsim qsim
+docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/repo:ro -v "$PWD/out":/out \
+  -w /repo -e PYTHONPATH=/repo/qsim quanterall-qsim python /repo/tools/demo_exact_check.py /out
+diff site/data/demo-exact-check.json out/demo-exact-check.json
+```
+
+- A seeded sample of each circuit through the engine, 200,000 shots: the largest standardised difference from the
+  exact probability is 1.02 for the Bell pair and 0.99 for Shor's counting register; Grover's outcome is certain, so
+  there is nothing to standardise. That part of the file is identical from run to run.
+- One call of each demo function, which seeds nothing, for the two claims a sample can refute: an outcome of
+  probability zero that appears, or one of probability one that does not. Neither happened.
+- The two sides label an outcome differently, and the check says so by failing without the correction: PQCF writes
+  the measured qubits in order, the engine prints the register with qubit 0 last. Bell and Grover cannot show it,
+  their distributions being symmetric in the two qubits; Shor-15 does, and
+  `refuted_without_reversing_the_engine_keys` is true for it alone.
+- Not covered: the teleportation demo prepares a random state with free rotation angles, which do not close in
+  ℚ(i)[√2]. Its claim — that Bob's qubit reads 0 in every shot, whatever the angles — is a symbolic statement, and
+  it stays a sampled result here.
+
 ## Tested
 
 From the repository on 15 November 2026, aarch64: the image built in 1 minute 51 seconds, 39 of 39 checks passed in
 11 seconds.
+
+The exact probabilities added on 24 December 2026: PQCF on branch `demos/exact-probabilities` with lean-check, and
+the comparison in the qsim image, the seeded part reproduced identically.

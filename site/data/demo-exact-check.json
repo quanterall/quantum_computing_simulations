@@ -1,0 +1,134 @@
+{
+ "what": "the demo circuits against PQCF's exact probabilities: a seeded sample of each through qsim's engine in standard errors, and one call of each demo function for the probabilities of zero and one that a sample could refute",
+ "shots": 200000,
+ "seed": 20261224,
+ "demos": [
+  {
+   "demo": "bell",
+   "shots": 200000,
+   "outcomes": [
+    {
+     "outcome": "00",
+     "exact": 0.5,
+     "share": 0.501135,
+     "z": 1.02
+    },
+    {
+     "outcome": "01",
+     "exact": 0.0,
+     "share": 0.0,
+     "z": null
+    },
+    {
+     "outcome": "10",
+     "exact": 0.0,
+     "share": 0.0,
+     "z": null
+    },
+    {
+     "outcome": "11",
+     "exact": 0.5,
+     "share": 0.498865,
+     "z": -1.02
+    }
+   ],
+   "max_abs_z": 1.02,
+   "impossible_but_seen": [],
+   "certain_but_missing": [],
+   "refuted_without_reversing_the_engine_keys": false
+  },
+  {
+   "demo": "grover",
+   "shots": 200000,
+   "outcomes": [
+    {
+     "outcome": "00",
+     "exact": 0.0,
+     "share": 0.0,
+     "z": null
+    },
+    {
+     "outcome": "01",
+     "exact": 0.0,
+     "share": 0.0,
+     "z": null
+    },
+    {
+     "outcome": "10",
+     "exact": 0.0,
+     "share": 0.0,
+     "z": null
+    },
+    {
+     "outcome": "11",
+     "exact": 1.0,
+     "share": 1.0,
+     "z": null
+    }
+   ],
+   "max_abs_z": null,
+   "impossible_but_seen": [],
+   "certain_but_missing": [],
+   "refuted_without_reversing_the_engine_keys": false
+  },
+  {
+   "demo": "shor15",
+   "shots": 200000,
+   "outcomes": [
+    {
+     "outcome": "000",
+     "exact": 0.25,
+     "share": 0.249045,
+     "z": -0.99
+    },
+    {
+     "outcome": "001",
+     "exact": 0.25,
+     "share": 0.24995,
+     "z": -0.05
+    },
+    {
+     "outcome": "010",
+     "exact": 0.25,
+     "share": 0.250125,
+     "z": 0.13
+    },
+    {
+     "outcome": "011",
+     "exact": 0.25,
+     "share": 0.25088,
+     "z": 0.91
+    },
+    {
+     "outcome": "100",
+     "exact": 0.0,
+     "share": 0.0,
+     "z": null
+    },
+    {
+     "outcome": "101",
+     "exact": 0.0,
+     "share": 0.0,
+     "z": null
+    },
+    {
+     "outcome": "110",
+     "exact": 0.0,
+     "share": 0.0,
+     "z": null
+    },
+    {
+     "outcome": "111",
+     "exact": 0.0,
+     "share": 0.0,
+     "z": null
+    }
+   ],
+   "max_abs_z": 0.99,
+   "impossible_but_seen": [],
+   "certain_but_missing": [],
+   "refuted_without_reversing_the_engine_keys": true
+  }
+ ],
+ "any_refuted": false
+}

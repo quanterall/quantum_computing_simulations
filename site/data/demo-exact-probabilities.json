@@ -1,0 +1,11 @@
+{
+ "what": "the exact outcome probabilities of the demo circuits of quanterall.com (qsim/qsim/demos.py), computed by PQCF (pq_qubit) in exact arithmetic over Q(i)[sqrt 2] and certified by Lean 4 (pq_lean:qubit_probability/4)",
+ "demos": [
+  {"demo": "bell", "qubits": 2, "measured": "q0q1",
+   "probability": {"00": {"decimal": 0.500000000000, "exact": "1/2"}, "01": {"decimal": 0.000000000000, "exact": "0"}, "10": {"decimal": 0.000000000000, "exact": "0"}, "11": {"decimal": 0.500000000000, "exact": "1/2"}}},
+  {"demo": "grover", "qubits": 2, "measured": "q0q1",
+   "probability": {"00": {"decimal": 0.000000000000, "exact": "0"}, "01": {"decimal": 0.000000000000, "exact": "0"}, "10": {"decimal": 0.000000000000, "exact": "0"}, "11": {"decimal": 1.000000000000, "exact": "1"}}},
+  {"demo": "shor15", "qubits": 7, "measured": "q0q1q2",
+   "probability": {"000": {"decimal": 0.250000000000, "exact": "1/4"}, "001": {"decimal": 0.250000000000, "exact": "1/4"}, "010": {"decimal": 0.250000000000, "exact": "1/4"}, "011": {"decimal": 0.250000000000, "exact": "1/4"}, "100": {"decimal": 0.000000000000, "exact": "0"}, "101": {"decimal": 0.000000000000, "exact": "0"}, "110": {"decimal": 0.000000000000, "exact": "0"}, "111": {"decimal": 0.000000000000, "exact": "0"}}}
+ ]
+}
