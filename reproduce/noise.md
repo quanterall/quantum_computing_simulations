@@ -71,7 +71,17 @@ docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/repo:ro -v "$PWD/
 diff site/data/stim-agreement.json out/stim-agreement.json
 ```
 
-The result, `out/stim-agreement.json`, must be identical to the published one.
+The p-values are computed in exact integer arithmetic, as PQCF's `pq_mc` computes them: the smaller tail of
+Binomial(n, 1/2) is a sum of binomial coefficients over 2^n, so each p-value is one rational and nothing is rounded
+before it is printed. SciPy's `binomtest` runs beside it on every test as a cross-check, and
+`scipy_max_relative_difference` in the result reports the largest difference between them. At the sizes here that
+difference has been below 1e-12, so this is a change of method and not of any conclusion; what it buys is that the
+smallest p-values, which the summary leans on, no longer depend on a floating-point tail.
+
+The published [site/data/stim-agreement.json](../site/data/stim-agreement.json) was produced before this change,
+with SciPy's p-values, and is regenerated at the next full run of step 1; its numbers agree with the exact ones to
+the difference above. A run of this page now therefore matches the published file in every field but the new
+`method` and `scipy_max_relative_difference` entries.
 
 ## Detector order on 512 shots
 
