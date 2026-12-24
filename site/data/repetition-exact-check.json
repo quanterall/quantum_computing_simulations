@@ -1,0 +1,30 @@
+{
+ "what": "PQCF's exact repetition-code failure probabilities against the published sweep: the two float columns, an independent recomputation of the binomial tail in exact fractions, and the sweep's Monte Carlo column in standard errors",
+ "rows": 88,
+ "distances": [
+  3,
+  5,
+  7,
+  9
+ ],
+ "polynomials": {
+  "3": "3*p^2 - 2*p^3",
+  "5": "10*p^3 - 15*p^4 + 6*p^5",
+  "7": "35*p^4 - 84*p^5 + 70*p^6 - 20*p^7",
+  "9": "126*p^5 - 420*p^6 + 540*p^7 - 315*p^8 + 70*p^9"
+ },
+ "exact_equals_python_fractions": true,
+ "largest_relative_difference_from_csv": 1.89e-05,
+ "largest_absolute_difference_from_csv": 3.17e-13,
+ "largest_difference_at": {
+  "distance": 9,
+  "p": "0.0106704",
+  "column": "logical_exact"
+ },
+ "note": "the CSV prints p to six significant digits and its floats were computed at the full rate, so the difference is that rounding, not the arithmetic",
+ "monte_carlo_z": {
+  "max_abs": 2.86,
+  "mean": 0.088,
+  "rows_beyond_3_sd": 0
+ }
+}
