@@ -1,0 +1,302 @@
+{
+ "what": "1 % thresholds from the exact moments of each model, their false-alarm rate on 2,000 nominal deployment samples of 512 shots, and their detection rates beside the published ones, which set the thresholds from 100 nominal samples",
+ "stim": "1.16.0",
+ "shots": 512,
+ "nominal_samples": 2000,
+ "trials": 100,
+ "rows": [
+  {
+   "d": 5,
+   "p": 0.003,
+   "exact": {
+    "total_mean": 5.135037351,
+    "total_sd_per_shot": 3.361911,
+    "contrast_mean": 0.07485131791,
+    "contrast_sd_per_shot": 1.01162
+   },
+   "false_alarm_on_2000_nominal_samples": {
+    "total": 0.0135,
+    "contrast": 0.0065,
+    "target": 0.01
+   },
+   "published_procedure_real_false_alarm": {
+    "replications": 10,
+    "fresh_samples_each": 1000,
+    "mean": 0.0261,
+    "min": 0.005,
+    "max": 0.074
+   },
+   "detection_on_100_trials": {
+    "reversed_order": {
+     "total": 0.01,
+     "contrast": 0.76,
+     "published_total": 0.01,
+     "published_contrast": 0.72
+    },
+    "readout_x1.25": {
+     "total": 0.06,
+     "contrast": 0.03,
+     "published_total": 0.09,
+     "published_contrast": 0.01
+    },
+    "readout_x1.5": {
+     "total": 0.49,
+     "contrast": 0.14,
+     "published_total": 0.51,
+     "published_contrast": 0.11
+    },
+    "readout_x2": {
+     "total": 0.97,
+     "contrast": 0.47,
+     "published_total": 0.97,
+     "published_contrast": 0.37
+    }
+   }
+  },
+  {
+   "d": 5,
+   "p": 0.006,
+   "exact": {
+    "total_mean": 9.817250651431,
+    "total_sd_per_shot": 4.430145,
+    "contrast_mean": 0.140056317763,
+    "contrast_sd_per_shot": 1.372798
+   },
+   "false_alarm_on_2000_nominal_samples": {
+    "total": 0.0135,
+    "contrast": 0.008,
+    "target": 0.01
+   },
+   "published_procedure_real_false_alarm": {
+    "replications": 10,
+    "fresh_samples_each": 1000,
+    "mean": 0.0246,
+    "min": 0.007,
+    "max": 0.044
+   },
+   "detection_on_100_trials": {
+    "reversed_order": {
+     "total": 0.01,
+     "contrast": 0.98,
+     "published_total": 0.01,
+     "published_contrast": 0.98
+    },
+    "readout_x1.25": {
+     "total": 0.32,
+     "contrast": 0.01,
+     "published_total": 0.39,
+     "published_contrast": 0.0
+    },
+    "readout_x1.5": {
+     "total": 0.87,
+     "contrast": 0.23,
+     "published_total": 0.91,
+     "published_contrast": 0.18
+    },
+    "readout_x2": {
+     "total": 1.0,
+     "contrast": 0.77,
+     "published_total": 1.0,
+     "published_contrast": 0.73
+    }
+   }
+  },
+  {
+   "d": 7,
+   "p": 0.003,
+   "exact": {
+    "total_mean": 15.499724921197,
+    "total_sd_per_shot": 5.992489,
+    "contrast_mean": 0.156697156944,
+    "contrast_sd_per_shot": 1.49484
+   },
+   "false_alarm_on_2000_nominal_samples": {
+    "total": 0.01,
+    "contrast": 0.0135,
+    "target": 0.01
+   },
+   "published_procedure_real_false_alarm": {
+    "replications": 10,
+    "fresh_samples_each": 1000,
+    "mean": 0.0202,
+    "min": 0.0,
+    "max": 0.07
+   },
+   "detection_on_100_trials": {
+    "reversed_order": {
+     "total": 0.01,
+     "contrast": 0.99,
+     "published_total": 0.01,
+     "published_contrast": 0.98
+    },
+    "readout_x1.25": {
+     "total": 0.27,
+     "contrast": 0.05,
+     "published_total": 0.31,
+     "published_contrast": 0.05
+    },
+    "readout_x1.5": {
+     "total": 0.9,
+     "contrast": 0.27,
+     "published_total": 0.9,
+     "published_contrast": 0.24
+    },
+    "readout_x2": {
+     "total": 1.0,
+     "contrast": 0.85,
+     "published_total": 1.0,
+     "published_contrast": 0.78
+    }
+   }
+  },
+  {
+   "d": 7,
+   "p": 0.006,
+   "exact": {
+    "total_mean": 29.54137590202,
+    "total_sd_per_shot": 7.851611,
+    "contrast_mean": 0.292270370368,
+    "contrast_sd_per_shot": 2.023157
+   },
+   "false_alarm_on_2000_nominal_samples": {
+    "total": 0.011,
+    "contrast": 0.006,
+    "target": 0.01
+   },
+   "published_procedure_real_false_alarm": {
+    "replications": 10,
+    "fresh_samples_each": 1000,
+    "mean": 0.0181,
+    "min": 0.0,
+    "max": 0.034
+   },
+   "detection_on_100_trials": {
+    "reversed_order": {
+     "total": 0.0,
+     "contrast": 1.0,
+     "published_total": 0.01,
+     "published_contrast": 1.0
+    },
+    "readout_x1.25": {
+     "total": 0.49,
+     "contrast": 0.08,
+     "published_total": 0.71,
+     "published_contrast": 0.12
+    },
+    "readout_x1.5": {
+     "total": 1.0,
+     "contrast": 0.49,
+     "published_total": 1.0,
+     "published_contrast": 0.64
+    },
+    "readout_x2": {
+     "total": 1.0,
+     "contrast": 1.0,
+     "published_total": 1.0,
+     "published_contrast": 1.0
+    }
+   }
+  },
+  {
+   "d": 9,
+   "p": 0.003,
+   "exact": {
+    "total_mean": 34.640315580633,
+    "total_sd_per_shot": 9.079331,
+    "contrast_mean": 0.268160603596,
+    "contrast_sd_per_shot": 1.976108
+   },
+   "false_alarm_on_2000_nominal_samples": {
+    "total": 0.01,
+    "contrast": 0.0085,
+    "target": 0.01
+   },
+   "published_procedure_real_false_alarm": {
+    "replications": 10,
+    "fresh_samples_each": 1000,
+    "mean": 0.0293,
+    "min": 0.007,
+    "max": 0.087
+   },
+   "detection_on_100_trials": {
+    "reversed_order": {
+     "total": 0.0,
+     "contrast": 1.0,
+     "published_total": 0.01,
+     "published_contrast": 1.0
+    },
+    "readout_x1.25": {
+     "total": 0.64,
+     "contrast": 0.08,
+     "published_total": 0.79,
+     "published_contrast": 0.09
+    },
+    "readout_x1.5": {
+     "total": 1.0,
+     "contrast": 0.35,
+     "published_total": 1.0,
+     "published_contrast": 0.35
+    },
+    "readout_x2": {
+     "total": 1.0,
+     "contrast": 0.96,
+     "published_total": 1.0,
+     "published_contrast": 0.96
+    }
+   }
+  },
+  {
+   "d": 9,
+   "p": 0.006,
+   "exact": {
+    "total_mean": 65.908120104044,
+    "total_sd_per_shot": 11.859248,
+    "contrast_mean": 0.499291175878,
+    "contrast_sd_per_shot": 2.670721
+   },
+   "false_alarm_on_2000_nominal_samples": {
+    "total": 0.013,
+    "contrast": 0.0075,
+    "target": 0.01
+   },
+   "published_procedure_real_false_alarm": {
+    "replications": 10,
+    "fresh_samples_each": 1000,
+    "mean": 0.0241,
+    "min": 0.006,
+    "max": 0.051
+   },
+   "detection_on_100_trials": {
+    "reversed_order": {
+     "total": 0.0,
+     "contrast": 1.0,
+     "published_total": 0.01,
+     "published_contrast": 1.0
+    },
+    "readout_x1.25": {
+     "total": 0.86,
+     "contrast": 0.23,
+     "published_total": 0.88,
+     "published_contrast": 0.3
+    },
+    "readout_x1.5": {
+     "total": 1.0,
+     "contrast": 0.76,
+     "published_total": 1.0,
+     "published_contrast": 0.82
+    },
+    "readout_x2": {
+     "total": 1.0,
+     "contrast": 1.0,
+     "published_total": 1.0,
+     "published_contrast": 1.0
+    }
+   }
+  }
+ ],
+ "pooled_false_alarm": {
+  "total": 0.0118,
+  "contrast": 0.0083
+ },
+ "published_procedure_pooled_real_false_alarm": 0.0237
+}

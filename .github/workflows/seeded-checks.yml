@@ -49,11 +49,13 @@ jobs:
           run tools/dem_export.py /out 5 0.006
           run tools/exact_rates_check.py /out
           run tools/repetition_exact_check.py /out
+          run tools/model_thresholds.py /out
       - name: Diff against the published results
         run: |
           status=0
           for f in detector-order-check.json order-vs-readout.json round-profile.json \
-                   surface_d5_p006.dem exact-rates-check.json repetition-exact-check.json; do
+                   surface_d5_p006.dem exact-rates-check.json repetition-exact-check.json \
+                   model-thresholds.json; do
             if diff -q "site/data/$f" "out/$f" >/dev/null; then
               echo "same: $f"
             else

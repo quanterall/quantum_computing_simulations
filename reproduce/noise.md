@@ -89,7 +89,7 @@ A data-handling fault that a count of all detection events cannot see: the detec
 as n − 1 − i). The total stays the same; the individual counts change. [tools/order_check.py](../tools/order_check.py)
 asks which statistics catch it on only 512 deployment shots compared with 20,000 nominal ones, Stim sampling rotated
 memories of distance 5, 7 and 9 (`rounds = d`, all four circuit-noise parameters at p). Each threshold is set at 1 %
-false alarms from 100 samples without the reversal. After the tools image is built (a few seconds to run):
+false alarms from 100 samples without the reversal. That is the rate the procedure aims at; its real rate is about 2 %, because a 99th percentile taken from 100 samples is little more than their largest value (see [Thresholds from the model](#thresholds-from-the-model)). After the tools image is built (a few seconds to run):
 
 ```sh
 docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/repo:ro -v "$PWD/out":/out \
@@ -128,7 +128,8 @@ final round's detectors relative to the first round's. Telling the two apart mat
 decides whether to recalibrate an instrument or to fix the labels.
 [tools/order_vs_readout.py](../tools/order_vs_readout.py) compares the reversal with the same circuit at a
 measurement flip probability raised to 1.25, 1.5 and 2 times p, in the same setting (512 deployment shots against
-20,000 nominal, detector data only, thresholds at 1 % false alarms from 100 nominal samples):
+20,000 nominal, detector data only, thresholds at 1 % false alarms from 100 nominal samples; the real rate of that
+procedure is about 2 %, as [Thresholds from the model](#thresholds-from-the-model) measures):
 
 ```sh
 docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/repo:ro -v "$PWD/out":/out \
@@ -277,8 +278,51 @@ diff site/data/exact-rates-check.json out/exact-rates-check.json
 - What it does not cover: that the circuit's noise is this set of mechanisms with these probabilities is Stim's
   statement. The certificate covers the step from the mechanism list to the rate.
 
+## Thresholds from the model
+
+The deployment tests above take two things from samples: the reference, from 20,000 nominal shots, and each 1 %
+threshold, from the 99th percentile of 100 nominal samples. Both can come from the error model instead. PQCF computes
+the exact mean and variance of the per-shot total and of the first-minus-final-round contrast for each memory
+(`pq_qec:linear_variance/2`, branch `qec/exact-variance`; [site/data/exact-moments.json](../site/data/exact-moments.json)).
+Two detectors that share no error mechanism are exactly uncorrelated, so only the pairs inside some mechanism count:
+782 at d = 5, 6,238 of the 258,840 at d = 9. The standard error of a 512-shot mean is then known exactly, and each
+threshold is the normal quantile of it: 2.326 standard errors for the total (one-sided), 2.576 for the contrast
+(two-sided). The normal shape is the one approximation, for a mean of 512 shots; the mean and the variance are exact.
+
+```sh
+docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/repo:ro -v "$PWD/out":/out \
+  -w /repo qcs-tools python tools/model_thresholds.py /out
+diff site/data/model-thresholds.json out/model-thresholds.json
+```
+
+[tools/model_thresholds.py](../tools/model_thresholds.py) measures what those thresholds do, and what the published
+procedure does, for each of the six memories
+([site/data/model-thresholds.json](../site/data/model-thresholds.json)):
+
+| false-alarm rate, target 1 % | from the model, 2,000 fresh nominal samples | the published procedure, 10 replications × 1,000 |
+| --- | --- | --- |
+| d = 5, p = 0.3 % / 0.6 % | total 1.35 % / 1.35 %, contrast 0.65 % / 0.80 % | total 2.6 % / 2.5 % |
+| d = 7, p = 0.3 % / 0.6 % | total 1.00 % / 1.10 %, contrast 1.35 % / 0.60 % | total 2.0 % / 1.8 % |
+| d = 9, p = 0.3 % / 0.6 % | total 1.00 % / 1.30 %, contrast 0.85 % / 0.75 % | total 2.9 % / 2.4 % |
+
+- **The model's thresholds are calibrated.** All twelve rates lie within two standard errors of 1 % (0.56 to 1.44 %
+  for 2,000 samples). Pooled over the six memories the total sits at 1.18 % and the contrast at 0.83 %, each about two
+  standard errors off in opposite directions: the total, a sum of counts, has a slightly heavier upper tail than the
+  normal, and a two-sided threshold on the contrast loses a little where it is skewed.
+- **The published procedure is not.** Its thresholds fire on 1.8 to 2.9 % of fresh nominal samples on average, and a
+  single draw of the reference and the 100 calibration samples gives anything from 0 to 8.7 %. A 99th percentile of
+  100 values is little more than their largest one.
+- **So the detection rates published above are higher than calibrated ones would be**, and it shows where the tests
+  are weakest. At a readout increase of 1.25 p the model's thresholds catch it in 49 % of trials at d = 7, p = 0.6 %
+  against the published 71 %, and in 64 % against 79 % at d = 9, p = 0.3 %; at 1.5 p and above, and for the reversed
+  order, the two agree within a few points. The conclusions of the sections above stand — the total separates a
+  relabeling from a readout change, and 512 shots cannot resolve 1.25 p reliably — but that limit is a little lower
+  than they state, at the false-alarm rate they state.
+- The reversed order still leaves the total at its nominal value: the model's total test fires on it in at most 1 %
+  of trials, as it should for a statistic the reversal cannot change.
+
 ## Tested
 
 From the repository on 15 November 2026, aarch64 (Cortex-X925 and Cortex-A725), with the images above: all 21 rows
 equal to the published ones in every column but the two timings; the chart and the exact tests identical; steps 1 and 2 in 4.5 and 2
-minutes. The detector-order check added on 8 December 2026 and the relabeling-against-readout, per-round-profile and exact-rate checks on 24 December 2026, all run in the same tools image (the exact rates themselves in PQCF, with lean-check).
+minutes. The detector-order check added on 8 December 2026 and the relabeling-against-readout, per-round-profile and exact-rate checks on 24 December 2026, and the thresholds from the model the same day, all run in the same tools image (the exact rates and moments themselves in PQCF).
