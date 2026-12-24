@@ -1,0 +1,9 @@
+{
+ "what": "closed forms of the photonic checks, computed by PQCF (pq_radical) and stated as Lean 4 theorems (pq_lean:radical_identity/5, pq_lean:identity/3)",
+ "klm_ns": {"heralded_amplitudes": {"0": "1/2", "1": "1/2", "2": "-1/2"}, "success": "1/4",
+   "matrix_field": "Q(2^(1/4))", "nested_radical": "sqrt(3/sqrt(2) - 2) = 2^(1/4) - 2^(-1/4)",
+   "second_beamsplitter_angle": "arccos(sqrt(2) - 1) = 65.5301994792978 degrees"},
+ "klm_cz": {"success": "1/16", "why": "two NS gates, each heralded with probability 1/4"},
+ "hom": {"coincidence": "(1 - 2T)^2", "at_balanced_beamsplitter": "0"},
+ "detector_povm": {"complete": "sum_k C(n,k) eta^k (1 - eta)^(n-k) = 1", "checked_for_n": [1, 2, 3, 4]}
+}

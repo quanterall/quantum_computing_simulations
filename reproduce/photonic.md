@@ -107,6 +107,35 @@ docker stop qcs-check
 **Compare:** `cmp` the three files with `site/data/`: they must be identical. Every sample is seeded, on the BEAM
 and in Python, and both decoders are deterministic.
 
+## 4. The closed forms, exactly
+
+Several numbers in step 1 are floating-point stand-ins for exact ones: the NS gate's success, printed as 0.2499999938
+to 0.2500000083, the CZ gate's 0.0624999993, the HOM coincidence at zero delay. PQCF computes them exactly over the
+fields they live in and writes each as a Lean 4 theorem over the reals, with the radicals bound by their defining
+relations as hypotheses and the proof a `linear_combination` of those relations (branch `optics/exact-closed-forms`:
+`pq_radical`, `pq_lean:radical_identity/5`; `examples/lean/linear_optics.erl` there runs it). The values are
+[site/data/linear-optics-exact.json](../site/data/linear-optics-exact.json):
+
+| closed form | exactly | published in step 1 |
+| --- | --- | --- |
+| NS gate ([KLM, Eq. 9](https://arxiv.org/abs/quant-ph/0006088)), heralded amplitudes for 0, 1, 2 photons | 1/2, 1/2, −1/2 | — |
+| NS gate success | 1/4 | 0.2499999938 to 0.2500000083 |
+| CZ success, two NS gates | 1/16 | 0.0624999993 |
+| HOM coincidence through transmissivity T | (1 − 2T)², zero at T = 1/2 | 0 at zero delay |
+| detector POVM (Eqs. 80-81), n = 1 to 4 photons | Σ_k C(n, k) η^k (1 − η)^(n−k) = 1 | complete to 4e-16 |
+
+- **KLM's matrix lives in ℚ(2^(1/4)).** Its nested radical denests, √(3/√2 − 2) = 2^(1/4) − 2^(−1/4) (both
+  0.348311), so one variable s with s⁴ = 2 carries every entry, and the theorems prove the matrix orthogonal and
+  the three amplitudes exact from that one relation. Treated as an independent radical the entry would leave its
+  sign open, and the matrix is orthogonal only for the positive root.
+- **Why step 1 prints a spread around 1/4.** It averages two constructions of the gate: KLM's matrix, which gives
+  1/4 to machine precision, and the review's beamsplitter angles, whose second one is exactly
+  arccos(√2 − 1) = 65.5301994792978° and is written 65.5302°. That 5 × 10⁻⁷ degree alone moves the success by
+  10⁻⁸; with the exact angle it is 1/4 to machine precision as well.
+- **What is not covered yet.** The theorems are written and tested but have not been run through lean-check on this
+  machine, so [what-is-certified](../docs/what-is-certified.md) lists them as exact rather than certified. The
+  fusion gates' success of 1/2 is not among them.
+
 ## Tested
 
 From the repository on 15 November 2026, aarch64 (Cortex-X925 and Cortex-A725): every check script ran, with the
