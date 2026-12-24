@@ -1,55 +1,411 @@
 {
- "what": "PQCF's exact detector statistics of surface_d5_p006.dem against 400000 Stim shots of the same circuit: the largest standardised difference over the detectors, the total, and the rates per round",
+ "what": "PQCF's exact detector statistics of the six published memories against Stim's sampling of the same circuits: the largest standardised difference over the detectors, the total with the error bar the per-shot totals give (the detectors are correlated, so an independent one would understate it), and the rates per round",
  "stim": "1.16.0",
- "shots": 400000,
- "detectors": 120,
- "per_detector": {
-  "max_abs_z": 3.063,
-  "mean_z": -0.056,
-  "expected_max_of_n_normals": 2.9
- },
- "total_detection_events": {
-  "exact": 9.817250651431,
-  "sampled": 9.814777,
-  "sampled_sd": 0.004733,
-  "difference_in_sd": -0.52
- },
- "rate_by_round": [
+ "shots": 200000,
+ "models": [
   {
-   "round": 0,
-   "detectors": 12,
-   "exact": 0.06588,
-   "sampled": 0.065679
+   "distance": 5,
+   "p": 0.003,
+   "detectors": 120,
+   "per_detector": {
+    "max_abs_z": 2.418,
+    "mean_z": 0.009,
+    "share_beyond_3_sd": 0.0
+   },
+   "total_detection_events": {
+    "exact": 5.135037351,
+    "sampled": 5.1362,
+    "sampled_sd": 0.007526,
+    "sampled_sd_if_detectors_were_independent": 0.004949,
+    "difference_in_sd": 0.15
+   },
+   "rate_by_round": [
+    {
+     "round": 0,
+     "detectors": 12,
+     "exact": 0.034109,
+     "sampled": 0.034366
+    },
+    {
+     "round": 1,
+     "detectors": 24,
+     "exact": 0.045742,
+     "sampled": 0.04588
+    },
+    {
+     "round": 2,
+     "detectors": 24,
+     "exact": 0.045742,
+     "sampled": 0.045644
+    },
+    {
+     "round": 3,
+     "detectors": 24,
+     "exact": 0.045742,
+     "sampled": 0.045744
+    },
+    {
+     "round": 4,
+     "detectors": 24,
+     "exact": 0.045742,
+     "sampled": 0.045703
+    },
+    {
+     "round": 5,
+     "detectors": 12,
+     "exact": 0.027871,
+     "sampled": 0.02771
+    }
+   ]
   },
   {
-   "round": 1,
-   "detectors": 24,
-   "exact": 0.087252,
-   "sampled": 0.08716
+   "distance": 5,
+   "p": 0.006,
+   "detectors": 120,
+   "per_detector": {
+    "max_abs_z": 2.832,
+    "mean_z": -0.365,
+    "share_beyond_3_sd": 0.0
+   },
+   "total_detection_events": {
+    "exact": 9.817250651431,
+    "sampled": 9.790405,
+    "sampled_sd": 0.009904,
+    "sampled_sd_if_detectors_were_independent": 0.006693,
+    "difference_in_sd": -2.71
+   },
+   "rate_by_round": [
+    {
+     "round": 0,
+     "detectors": 12,
+     "exact": 0.06588,
+     "sampled": 0.065623
+    },
+    {
+     "round": 1,
+     "detectors": 24,
+     "exact": 0.087252,
+     "sampled": 0.086869
+    },
+    {
+     "round": 2,
+     "detectors": 24,
+     "exact": 0.087252,
+     "sampled": 0.086989
+    },
+    {
+     "round": 3,
+     "detectors": 24,
+     "exact": 0.087252,
+     "sampled": 0.087182
+    },
+    {
+     "round": 4,
+     "detectors": 24,
+     "exact": 0.087252,
+     "sampled": 0.087153
+    },
+    {
+     "round": 5,
+     "detectors": 12,
+     "exact": 0.054209,
+     "sampled": 0.053858
+    }
+   ]
   },
   {
-   "round": 2,
-   "detectors": 24,
-   "exact": 0.087252,
-   "sampled": 0.087335
+   "distance": 7,
+   "p": 0.003,
+   "detectors": 336,
+   "per_detector": {
+    "max_abs_z": 3.288,
+    "mean_z": 0.03,
+    "share_beyond_3_sd": 0.003
+   },
+   "total_detection_events": {
+    "exact": 15.499724921197,
+    "sampled": 15.507595,
+    "sampled_sd": 0.013405,
+    "sampled_sd_if_detectors_were_independent": 0.008586,
+    "difference_in_sd": 0.59
+   },
+   "rate_by_round": [
+    {
+     "round": 0,
+     "detectors": 24,
+     "exact": 0.036075,
+     "sampled": 0.035967
+    },
+    {
+     "round": 1,
+     "detectors": 48,
+     "exact": 0.04835,
+     "sampled": 0.048306
+    },
+    {
+     "round": 2,
+     "detectors": 48,
+     "exact": 0.04835,
+     "sampled": 0.048272
+    },
+    {
+     "round": 3,
+     "detectors": 48,
+     "exact": 0.04835,
+     "sampled": 0.048486
+    },
+    {
+     "round": 4,
+     "detectors": 48,
+     "exact": 0.04835,
+     "sampled": 0.048494
+    },
+    {
+     "round": 5,
+     "detectors": 48,
+     "exact": 0.04835,
+     "sampled": 0.04831
+    },
+    {
+     "round": 6,
+     "detectors": 48,
+     "exact": 0.04835,
+     "sampled": 0.048451
+    },
+    {
+     "round": 7,
+     "detectors": 24,
+     "exact": 0.029545,
+     "sampled": 0.029543
+    }
+   ]
   },
   {
-   "round": 3,
-   "detectors": 24,
-   "exact": 0.087252,
-   "sampled": 0.087307
+   "distance": 7,
+   "p": 0.006,
+   "detectors": 336,
+   "per_detector": {
+    "max_abs_z": 3.388,
+    "mean_z": 0.018,
+    "share_beyond_3_sd": 0.003
+   },
+   "total_detection_events": {
+    "exact": 29.54137590202,
+    "sampled": 29.54596,
+    "sampled_sd": 0.01757,
+    "sampled_sd_if_detectors_were_independent": 0.011577,
+    "difference_in_sd": 0.26
+   },
+   "rate_by_round": [
+    {
+     "round": 0,
+     "detectors": 24,
+     "exact": 0.069559,
+     "sampled": 0.0695
+    },
+    {
+     "round": 1,
+     "detectors": 48,
+     "exact": 0.091996,
+     "sampled": 0.091888
+    },
+    {
+     "round": 2,
+     "detectors": 48,
+     "exact": 0.091996,
+     "sampled": 0.092006
+    },
+    {
+     "round": 3,
+     "detectors": 48,
+     "exact": 0.091996,
+     "sampled": 0.09214
+    },
+    {
+     "round": 4,
+     "detectors": 48,
+     "exact": 0.091996,
+     "sampled": 0.092041
+    },
+    {
+     "round": 5,
+     "detectors": 48,
+     "exact": 0.091996,
+     "sampled": 0.091924
+    },
+    {
+     "round": 6,
+     "detectors": 48,
+     "exact": 0.091996,
+     "sampled": 0.092048
+    },
+    {
+     "round": 7,
+     "detectors": 24,
+     "exact": 0.057381,
+     "sampled": 0.057486
+    }
+   ]
   },
   {
-   "round": 4,
-   "detectors": 24,
-   "exact": 0.087252,
-   "sampled": 0.087191
+   "distance": 9,
+   "p": 0.003,
+   "detectors": 720,
+   "per_detector": {
+    "max_abs_z": 4.06,
+    "mean_z": -0.051,
+    "share_beyond_3_sd": 0.0014
+   },
+   "total_detection_events": {
+    "exact": 34.640315580633,
+    "sampled": 34.620315,
+    "sampled_sd": 0.020296,
+    "sampled_sd_if_detectors_were_independent": 0.012825,
+    "difference_in_sd": -0.99
+   },
+   "rate_by_round": [
+    {
+     "round": 0,
+     "detectors": 40,
+     "exact": 0.037241,
+     "sampled": 0.037252
+    },
+    {
+     "round": 1,
+     "detectors": 80,
+     "exact": 0.049889,
+     "sampled": 0.049848
+    },
+    {
+     "round": 2,
+     "detectors": 80,
+     "exact": 0.049889,
+     "sampled": 0.049822
+    },
+    {
+     "round": 3,
+     "detectors": 80,
+     "exact": 0.049889,
+     "sampled": 0.049873
+    },
+    {
+     "round": 4,
+     "detectors": 80,
+     "exact": 0.049889,
+     "sampled": 0.049948
+    },
+    {
+     "round": 5,
+     "detectors": 80,
+     "exact": 0.049889,
+     "sampled": 0.049903
+    },
+    {
+     "round": 6,
+     "detectors": 80,
+     "exact": 0.049889,
+     "sampled": 0.049918
+    },
+    {
+     "round": 7,
+     "detectors": 80,
+     "exact": 0.049889,
+     "sampled": 0.049827
+    },
+    {
+     "round": 8,
+     "detectors": 80,
+     "exact": 0.049889,
+     "sampled": 0.049754
+    },
+    {
+     "round": 9,
+     "detectors": 40,
+     "exact": 0.030537,
+     "sampled": 0.030469
+    }
+   ]
   },
   {
-   "round": 5,
-   "detectors": 12,
-   "exact": 0.054209,
-   "sampled": 0.054232
+   "distance": 9,
+   "p": 0.006,
+   "detectors": 720,
+   "per_detector": {
+    "max_abs_z": 3.152,
+    "mean_z": 0.021,
+    "share_beyond_3_sd": 0.0042
+   },
+   "total_detection_events": {
+    "exact": 65.908120104044,
+    "sampled": 65.917775,
+    "sampled_sd": 0.0265,
+    "sampled_sd_if_detectors_were_independent": 0.017264,
+    "difference_in_sd": 0.36
+   },
+   "rate_by_round": [
+    {
+     "round": 0,
+     "detectors": 40,
+     "exact": 0.071742,
+     "sampled": 0.071818
+    },
+    {
+     "round": 1,
+     "detectors": 80,
+     "exact": 0.094794,
+     "sampled": 0.094825
+    },
+    {
+     "round": 2,
+     "detectors": 80,
+     "exact": 0.094794,
+     "sampled": 0.094871
+    },
+    {
+     "round": 3,
+     "detectors": 80,
+     "exact": 0.094794,
+     "sampled": 0.094751
+    },
+    {
+     "round": 4,
+     "detectors": 80,
+     "exact": 0.094794,
+     "sampled": 0.094725
+    },
+    {
+     "round": 5,
+     "detectors": 80,
+     "exact": 0.094794,
+     "sampled": 0.094865
+    },
+    {
+     "round": 6,
+     "detectors": 80,
+     "exact": 0.094794,
+     "sampled": 0.094783
+    },
+    {
+     "round": 7,
+     "detectors": 80,
+     "exact": 0.094794,
+     "sampled": 0.094809
+    },
+    {
+     "round": 8,
+     "detectors": 80,
+     "exact": 0.094794,
+     "sampled": 0.094781
+    },
+    {
+     "round": 9,
+     "detectors": 40,
+     "exact": 0.05926,
+     "sampled": 0.059304
+    }
+   ]
   }
- ]
+ ],
+ "largest_max_abs_z": 4.06,
+ "largest_total_difference_in_sd": 2.71
 }
