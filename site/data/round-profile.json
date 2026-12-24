@@ -1,0 +1,535 @@
+{
+ "what": "which of the four circuit-noise parameters was raised, from the per-round profile of 512 deployment shots; each parameter calibrated to the same 20 % rise in the total detection-event rate; the share of 100 trials assigned to each candidate",
+ "stim": "1.16.0",
+ "trials": 100,
+ "shots": 512,
+ "reference_shots": 20000,
+ "calibration_shots": 5000,
+ "total_rate_target": 1.2,
+ "rows": [
+  {
+   "d": 5,
+   "p": 0.003,
+   "nominal_detection_rate": 0.04219,
+   "factor_for_plus_20_percent": {
+    "after_clifford_depolarization": 1.319,
+    "before_round_data_depolarization": 2.487,
+    "before_measure_flip_probability": 2.26,
+    "after_reset_flip_probability": 2.315
+   },
+   "profiles": {
+    "after_clifford_depolarization": [
+     0.786,
+     1.133,
+     1.127,
+     1.148,
+     1.152,
+     0.655
+    ],
+    "before_round_data_depolarization": [
+     0.902,
+     1.129,
+     1.131,
+     1.123,
+     1.138,
+     0.577
+    ],
+    "before_measure_flip_probability": [
+     0.781,
+     1.081,
+     1.078,
+     1.086,
+     1.091,
+     0.885
+    ],
+    "after_reset_flip_probability": [
+     1.024,
+     1.068,
+     1.079,
+     1.09,
+     1.083,
+     0.655
+    ],
+    "nominal": [
+     0.83,
+     1.124,
+     1.129,
+     1.122,
+     1.119,
+     0.675
+    ]
+   },
+   "called": {
+    "after_clifford_depolarization": {
+     "after_clifford_depolarization": 0.51,
+     "before_round_data_depolarization": 0.11,
+     "before_measure_flip_probability": 0.03,
+     "after_reset_flip_probability": 0.02,
+     "nominal": 0.33
+    },
+    "before_round_data_depolarization": {
+     "after_clifford_depolarization": 0.08,
+     "before_round_data_depolarization": 0.72,
+     "after_reset_flip_probability": 0.09,
+     "nominal": 0.11
+    },
+    "before_measure_flip_probability": {
+     "before_measure_flip_probability": 0.96,
+     "after_reset_flip_probability": 0.01,
+     "nominal": 0.03
+    },
+    "after_reset_flip_probability": {
+     "before_round_data_depolarization": 0.05,
+     "after_reset_flip_probability": 0.91,
+     "nominal": 0.04
+    },
+    "nominal": {
+     "after_clifford_depolarization": 0.25,
+     "before_round_data_depolarization": 0.11,
+     "before_measure_flip_probability": 0.05,
+     "after_reset_flip_probability": 0.03,
+     "nominal": 0.56
+    }
+   }
+  },
+  {
+   "d": 5,
+   "p": 0.006,
+   "nominal_detection_rate": 0.08141,
+   "factor_for_plus_20_percent": {
+    "after_clifford_depolarization": 1.366,
+    "before_round_data_depolarization": 2.613,
+    "before_measure_flip_probability": 2.476,
+    "after_reset_flip_probability": 2.388
+   },
+   "profiles": {
+    "after_clifford_depolarization": [
+     0.798,
+     1.124,
+     1.13,
+     1.131,
+     1.138,
+     0.679
+    ],
+    "before_round_data_depolarization": [
+     0.904,
+     1.129,
+     1.133,
+     1.121,
+     1.128,
+     0.585
+    ],
+    "before_measure_flip_probability": [
+     0.772,
+     1.07,
+     1.07,
+     1.077,
+     1.078,
+     0.933
+    ],
+    "after_reset_flip_probability": [
+     1.033,
+     1.074,
+     1.076,
+     1.073,
+     1.086,
+     0.658
+    ],
+    "nominal": [
+     0.841,
+     1.121,
+     1.114,
+     1.114,
+     1.118,
+     0.691
+    ]
+   },
+   "called": {
+    "after_clifford_depolarization": {
+     "after_clifford_depolarization": 0.7,
+     "before_round_data_depolarization": 0.05,
+     "nominal": 0.25
+    },
+    "before_round_data_depolarization": {
+     "after_clifford_depolarization": 0.01,
+     "before_round_data_depolarization": 0.95,
+     "nominal": 0.04
+    },
+    "before_measure_flip_probability": {
+     "before_measure_flip_probability": 1.0
+    },
+    "after_reset_flip_probability": {
+     "before_round_data_depolarization": 0.02,
+     "after_reset_flip_probability": 0.96,
+     "nominal": 0.02
+    },
+    "nominal": {
+     "after_clifford_depolarization": 0.23,
+     "before_round_data_depolarization": 0.07,
+     "after_reset_flip_probability": 0.01,
+     "nominal": 0.69
+    }
+   }
+  },
+  {
+   "d": 7,
+   "p": 0.003,
+   "nominal_detection_rate": 0.04598,
+   "factor_for_plus_20_percent": {
+    "after_clifford_depolarization": 1.334,
+    "before_round_data_depolarization": 2.502,
+    "before_measure_flip_probability": 2.518,
+    "after_reset_flip_probability": 2.579
+   },
+   "profiles": {
+    "after_clifford_depolarization": [
+     0.774,
+     1.092,
+     1.099,
+     1.094,
+     1.108,
+     1.09,
+     1.092,
+     0.652
+    ],
+    "before_round_data_depolarization": [
+     0.875,
+     1.094,
+     1.1,
+     1.104,
+     1.098,
+     1.086,
+     1.09,
+     0.553
+    ],
+    "before_measure_flip_probability": [
+     0.757,
+     1.052,
+     1.053,
+     1.06,
+     1.062,
+     1.064,
+     1.053,
+     0.898
+    ],
+    "after_reset_flip_probability": [
+     1.029,
+     1.057,
+     1.057,
+     1.061,
+     1.065,
+     1.053,
+     1.051,
+     0.628
+    ],
+    "nominal": [
+     0.799,
+     1.079,
+     1.082,
+     1.086,
+     1.098,
+     1.098,
+     1.091,
+     0.667
+    ]
+   },
+   "called": {
+    "after_clifford_depolarization": {
+     "after_clifford_depolarization": 0.7,
+     "before_round_data_depolarization": 0.03,
+     "nominal": 0.27
+    },
+    "before_round_data_depolarization": {
+     "after_clifford_depolarization": 0.03,
+     "before_round_data_depolarization": 0.9,
+     "after_reset_flip_probability": 0.01,
+     "nominal": 0.06
+    },
+    "before_measure_flip_probability": {
+     "before_measure_flip_probability": 1.0
+    },
+    "after_reset_flip_probability": {
+     "after_reset_flip_probability": 1.0
+    },
+    "nominal": {
+     "after_clifford_depolarization": 0.24,
+     "before_round_data_depolarization": 0.11,
+     "after_reset_flip_probability": 0.03,
+     "nominal": 0.62
+    }
+   }
+  },
+  {
+   "d": 7,
+   "p": 0.006,
+   "nominal_detection_rate": 0.08814,
+   "factor_for_plus_20_percent": {
+    "after_clifford_depolarization": 1.379,
+    "before_round_data_depolarization": 2.67,
+    "before_measure_flip_probability": 2.695,
+    "after_reset_flip_probability": 2.691
+   },
+   "profiles": {
+    "after_clifford_depolarization": [
+     0.782,
+     1.101,
+     1.097,
+     1.096,
+     1.099,
+     1.085,
+     1.09,
+     0.65
+    ],
+    "before_round_data_depolarization": [
+     0.883,
+     1.094,
+     1.096,
+     1.092,
+     1.092,
+     1.09,
+     1.092,
+     0.561
+    ],
+    "before_measure_flip_probability": [
+     0.764,
+     1.05,
+     1.052,
+     1.049,
+     1.045,
+     1.05,
+     1.05,
+     0.94
+    ],
+    "after_reset_flip_probability": [
+     1.041,
+     1.055,
+     1.052,
+     1.044,
+     1.05,
+     1.056,
+     1.054,
+     0.647
+    ],
+    "nominal": [
+     0.821,
+     1.086,
+     1.092,
+     1.088,
+     1.084,
+     1.074,
+     1.083,
+     0.672
+    ]
+   },
+   "called": {
+    "after_clifford_depolarization": {
+     "after_clifford_depolarization": 0.87,
+     "before_round_data_depolarization": 0.01,
+     "nominal": 0.12
+    },
+    "before_round_data_depolarization": {
+     "before_round_data_depolarization": 0.99,
+     "nominal": 0.01
+    },
+    "before_measure_flip_probability": {
+     "before_measure_flip_probability": 1.0
+    },
+    "after_reset_flip_probability": {
+     "after_reset_flip_probability": 1.0
+    },
+    "nominal": {
+     "after_clifford_depolarization": 0.23,
+     "before_round_data_depolarization": 0.01,
+     "nominal": 0.76
+    }
+   }
+  },
+  {
+   "d": 9,
+   "p": 0.003,
+   "nominal_detection_rate": 0.04819,
+   "factor_for_plus_20_percent": {
+    "after_clifford_depolarization": 1.346,
+    "before_round_data_depolarization": 2.571,
+    "before_measure_flip_probability": 2.712,
+    "after_reset_flip_probability": 2.703
+   },
+   "profiles": {
+    "after_clifford_depolarization": [
+     0.762,
+     1.08,
+     1.08,
+     1.075,
+     1.075,
+     1.077,
+     1.073,
+     1.072,
+     1.072,
+     0.633
+    ],
+    "before_round_data_depolarization": [
+     0.867,
+     1.078,
+     1.079,
+     1.075,
+     1.072,
+     1.073,
+     1.079,
+     1.067,
+     1.075,
+     0.537
+    ],
+    "before_measure_flip_probability": [
+     0.754,
+     1.049,
+     1.054,
+     1.036,
+     1.037,
+     1.034,
+     1.04,
+     1.037,
+     1.034,
+     0.923
+    ],
+    "after_reset_flip_probability": [
+     1.043,
+     1.043,
+     1.044,
+     1.044,
+     1.038,
+     1.046,
+     1.041,
+     1.042,
+     1.043,
+     0.617
+    ],
+    "nominal": [
+     0.787,
+     1.066,
+     1.071,
+     1.075,
+     1.069,
+     1.069,
+     1.071,
+     1.077,
+     1.068,
+     0.648
+    ]
+   },
+   "called": {
+    "after_clifford_depolarization": {
+     "after_clifford_depolarization": 0.8,
+     "nominal": 0.2
+    },
+    "before_round_data_depolarization": {
+     "after_clifford_depolarization": 0.04,
+     "before_round_data_depolarization": 0.95,
+     "nominal": 0.01
+    },
+    "before_measure_flip_probability": {
+     "before_measure_flip_probability": 1.0
+    },
+    "after_reset_flip_probability": {
+     "after_reset_flip_probability": 1.0
+    },
+    "nominal": {
+     "after_clifford_depolarization": 0.26,
+     "nominal": 0.74
+    }
+   }
+  },
+  {
+   "d": 9,
+   "p": 0.006,
+   "nominal_detection_rate": 0.09163,
+   "factor_for_plus_20_percent": {
+    "after_clifford_depolarization": 1.364,
+    "before_round_data_depolarization": 2.671,
+    "before_measure_flip_probability": 2.779,
+    "after_reset_flip_probability": 2.801
+   },
+   "profiles": {
+    "after_clifford_depolarization": [
+     0.764,
+     1.081,
+     1.07,
+     1.077,
+     1.07,
+     1.075,
+     1.073,
+     1.073,
+     1.072,
+     0.644
+    ],
+    "before_round_data_depolarization": [
+     0.868,
+     1.075,
+     1.069,
+     1.071,
+     1.069,
+     1.073,
+     1.074,
+     1.066,
+     1.073,
+     0.561
+    ],
+    "before_measure_flip_probability": [
+     0.757,
+     1.042,
+     1.041,
+     1.036,
+     1.044,
+     1.036,
+     1.035,
+     1.035,
+     1.039,
+     0.936
+    ],
+    "after_reset_flip_probability": [
+     1.045,
+     1.042,
+     1.043,
+     1.037,
+     1.04,
+     1.037,
+     1.042,
+     1.037,
+     1.038,
+     0.637
+    ],
+    "nominal": [
+     0.797,
+     1.07,
+     1.068,
+     1.064,
+     1.071,
+     1.063,
+     1.067,
+     1.069,
+     1.063,
+     0.667
+    ]
+   },
+   "called": {
+    "after_clifford_depolarization": {
+     "after_clifford_depolarization": 0.86,
+     "nominal": 0.14
+    },
+    "before_round_data_depolarization": {
+     "before_round_data_depolarization": 0.99,
+     "nominal": 0.01
+    },
+    "before_measure_flip_probability": {
+     "before_measure_flip_probability": 1.0
+    },
+    "after_reset_flip_probability": {
+     "after_reset_flip_probability": 1.0
+    },
+    "nominal": {
+     "after_clifford_depolarization": 0.13,
+     "nominal": 0.87
+    }
+   }
+  }
+ ]
+}

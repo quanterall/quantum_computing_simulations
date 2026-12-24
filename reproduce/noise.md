@@ -153,8 +153,57 @@ with the share of 100 trials above their thresholds:
 - The reference is itself a 20,000-shot sample, which adds noise to every comparison here. Each detector's firing
   probability under the nominal error model can instead be computed exactly, and so can the expected total.
 
+## Which knob moved
+
+The total says that a change is physical, not which parameter moved. [tools/round_profile.py](../tools/round_profile.py)
+asks what the shape of the per-round profile adds: each of the four circuit-noise parameters is raised in turn, by
+bisection to the same 20 % rise in the total detection-event rate, so size carries no information and only shape can
+separate them. The profile is the per-round firing rate over its mean across the rounds; a 512-shot sample is
+assigned to the candidate profile, scaled to the sample's own level, with the smallest chi-square.
+
+```sh
+docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/repo:ro -v "$PWD/out":/out \
+  -w /repo qcs-tools python tools/round_profile.py /out
+diff site/data/round-profile.json out/round-profile.json
+```
+
+The result, [site/data/round-profile.json](../site/data/round-profile.json), must be identical. The profiles at
+d = 5, p = 0.6 %, with the factor each parameter needed:
+
+| raised parameter | factor | first round | middle rounds | final round |
+| --- | --- | --- | --- | --- |
+| none (nominal) | - | 0.84 | 1.11-1.12 | 0.69 |
+| `after_reset_flip_probability` | 2.39 | 1.03 | 1.07-1.09 | 0.66 |
+| `before_measure_flip_probability` | 2.48 | 0.77 | 1.07-1.08 | 0.93 |
+| `before_round_data_depolarization` | 2.61 | 0.90 | 1.12-1.13 | 0.59 |
+| `after_clifford_depolarization` | 1.37 | 0.80 | 1.12-1.14 | 0.68 |
+
+Share of 100 trials assigned to the parameter that was actually raised, over the six circuits:
+
+| raised parameter | d = 5, p = 0.3 % / 0.6 % | d = 7 | d = 9 |
+| --- | --- | --- | --- |
+| `before_measure_flip_probability` | 96 % / 100 % | 100 % / 100 % | 100 % / 100 % |
+| `after_reset_flip_probability` | 91 % / 96 % | 100 % / 100 % | 100 % / 100 % |
+| `before_round_data_depolarization` | 72 % / 95 % | 90 % / 99 % | 95 % / 99 % |
+| `after_clifford_depolarization` | 51 % / 70 % | 70 % / 87 % | 80 % / 86 % |
+| none (nominal, called nominal) | 56 % / 69 % | 62 % / 76 % | 74 % / 87 % |
+
+- The three parameters that act at one point of a round have a signature in the profile: a reset flip lifts the first
+  round, where the detector sees its own reset, from 0.84 to 1.03; a measurement flip lifts the final round, built
+  from the data-qubit measurements, from 0.69 to 0.93; a data depolarization before each round lifts the middle
+  rounds and so pushes the final round down to 0.59.
+- The gate noise is the hardest, and it is the one a profile can least distinguish from the circuit simply being
+  noisier everywhere: it already dominates the nominal rate, so raising it by 1.37 nearly rescales the whole profile.
+  Its share is 51-87 %, most of the rest being called nominal.
+- The classification is meant for a sample where a change has already been established, by the total or otherwise.
+  Run on the nominal circuit it still names a parameter in 13-44 % of trials, because it only compares five
+  candidates and has no threshold of its own.
+- Both the candidate profiles and the calibration are sampled here, 20,000 and 5,000 shots. Under the nominal error
+  model each profile can be computed exactly instead, which would remove this part of the noise and the bisection
+  with it.
+
 ## Tested
 
 From the repository on 15 November 2026, aarch64 (Cortex-X925 and Cortex-A725), with the images above: all 21 rows
 equal to the published ones in every column but the two timings; the chart and the exact tests identical; steps 1 and 2 in 4.5 and 2
-minutes. The detector-order check added on 8 December 2026 and the relabeling-against-readout check on 24 December 2026, both run in the same tools image.
+minutes. The detector-order check added on 8 December 2026 and the relabeling-against-readout and per-round-profile checks on 24 December 2026, all run in the same tools image.
