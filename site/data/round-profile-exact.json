@@ -1,0 +1,400 @@
+{
+ "what": "the published classification of a raised circuit-noise parameter from the per-round profile, run with PQCF's exact profiles and the model-calibrated factors; the share of 100 trials called right, beside the published share from sampled profiles and a sampled calibration",
+ "stim": "1.16.0",
+ "trials": 100,
+ "shots": 512,
+ "rows": [
+  {
+   "d": 5,
+   "p": 0.003,
+   "factor_exact": {
+    "after_clifford_depolarization": 1.366450762,
+    "before_round_data_depolarization": 2.581225829,
+    "before_measure_flip_probability": 2.460162566,
+    "after_reset_flip_probability": 2.46348794
+   },
+   "factor_published": {
+    "after_clifford_depolarization": 1.319,
+    "before_round_data_depolarization": 2.487,
+    "before_measure_flip_probability": 2.26,
+    "after_reset_flip_probability": 2.315
+   },
+   "factor_relative_error_of_the_published": {
+    "after_clifford_depolarization": -0.0347,
+    "before_round_data_depolarization": -0.0365,
+    "before_measure_flip_probability": -0.0814,
+    "after_reset_flip_probability": -0.0603
+   },
+   "called": {
+    "after_clifford_depolarization": {
+     "called_right": 0.62,
+     "published": 0.51,
+     "calls": {
+      "nominal": 0.25,
+      "after_clifford_depolarization": 0.62,
+      "before_round_data_depolarization": 0.11,
+      "before_measure_flip_probability": 0.02
+     }
+    },
+    "before_round_data_depolarization": {
+     "called_right": 0.78,
+     "published": 0.72,
+     "calls": {
+      "nominal": 0.08,
+      "after_clifford_depolarization": 0.06,
+      "before_round_data_depolarization": 0.78,
+      "after_reset_flip_probability": 0.08
+     }
+    },
+    "before_measure_flip_probability": {
+     "called_right": 0.97,
+     "published": 0.96,
+     "calls": {
+      "nominal": 0.02,
+      "before_measure_flip_probability": 0.97,
+      "after_reset_flip_probability": 0.01
+     }
+    },
+    "after_reset_flip_probability": {
+     "called_right": 0.95,
+     "published": 0.91,
+     "calls": {
+      "nominal": 0.02,
+      "before_round_data_depolarization": 0.03,
+      "after_reset_flip_probability": 0.95
+     }
+    },
+    "nominal": {
+     "called_right": 0.57,
+     "published": 0.56,
+     "calls": {
+      "nominal": 0.57,
+      "after_clifford_depolarization": 0.26,
+      "before_round_data_depolarization": 0.11,
+      "before_measure_flip_probability": 0.04,
+      "after_reset_flip_probability": 0.02
+     }
+    }
+   }
+  },
+  {
+   "d": 5,
+   "p": 0.006,
+   "factor_exact": {
+    "after_clifford_depolarization": 1.390424481,
+    "before_round_data_depolarization": 2.677099646,
+    "before_measure_flip_probability": 2.524727726,
+    "after_reset_flip_probability": 2.531749307
+   },
+   "factor_published": {
+    "after_clifford_depolarization": 1.366,
+    "before_round_data_depolarization": 2.613,
+    "before_measure_flip_probability": 2.476,
+    "after_reset_flip_probability": 2.388
+   },
+   "factor_relative_error_of_the_published": {
+    "after_clifford_depolarization": -0.0176,
+    "before_round_data_depolarization": -0.0239,
+    "before_measure_flip_probability": -0.0193,
+    "after_reset_flip_probability": -0.0568
+   },
+   "called": {
+    "after_clifford_depolarization": {
+     "called_right": 0.75,
+     "published": 0.7,
+     "calls": {
+      "nominal": 0.22,
+      "after_clifford_depolarization": 0.75,
+      "before_round_data_depolarization": 0.03
+     }
+    },
+    "before_round_data_depolarization": {
+     "called_right": 0.94,
+     "published": 0.95,
+     "calls": {
+      "nominal": 0.03,
+      "after_clifford_depolarization": 0.03,
+      "before_round_data_depolarization": 0.94
+     }
+    },
+    "before_measure_flip_probability": {
+     "called_right": 1.0,
+     "published": 1.0,
+     "calls": {
+      "before_measure_flip_probability": 1.0
+     }
+    },
+    "after_reset_flip_probability": {
+     "called_right": 0.98,
+     "published": 0.96,
+     "calls": {
+      "before_round_data_depolarization": 0.02,
+      "after_reset_flip_probability": 0.98
+     }
+    },
+    "nominal": {
+     "called_right": 0.69,
+     "published": 0.69,
+     "calls": {
+      "nominal": 0.69,
+      "after_clifford_depolarization": 0.24,
+      "before_round_data_depolarization": 0.06,
+      "after_reset_flip_probability": 0.01
+     }
+    }
+   }
+  },
+  {
+   "d": 7,
+   "p": 0.003,
+   "factor_exact": {
+    "after_clifford_depolarization": 1.352681288,
+    "before_round_data_depolarization": 2.58296369,
+    "before_measure_flip_probability": 2.605814555,
+    "after_reset_flip_probability": 2.608686647
+   },
+   "factor_published": {
+    "after_clifford_depolarization": 1.334,
+    "before_round_data_depolarization": 2.502,
+    "before_measure_flip_probability": 2.518,
+    "after_reset_flip_probability": 2.579
+   },
+   "factor_relative_error_of_the_published": {
+    "after_clifford_depolarization": -0.0138,
+    "before_round_data_depolarization": -0.0313,
+    "before_measure_flip_probability": -0.0337,
+    "after_reset_flip_probability": -0.0114
+   },
+   "called": {
+    "after_clifford_depolarization": {
+     "called_right": 0.69,
+     "published": 0.7,
+     "calls": {
+      "nominal": 0.27,
+      "after_clifford_depolarization": 0.69,
+      "before_round_data_depolarization": 0.04
+     }
+    },
+    "before_round_data_depolarization": {
+     "called_right": 0.95,
+     "published": 0.9,
+     "calls": {
+      "nominal": 0.04,
+      "after_clifford_depolarization": 0.01,
+      "before_round_data_depolarization": 0.95
+     }
+    },
+    "before_measure_flip_probability": {
+     "called_right": 1.0,
+     "published": 1.0,
+     "calls": {
+      "before_measure_flip_probability": 1.0
+     }
+    },
+    "after_reset_flip_probability": {
+     "called_right": 1.0,
+     "published": 1.0,
+     "calls": {
+      "after_reset_flip_probability": 1.0
+     }
+    },
+    "nominal": {
+     "called_right": 0.73,
+     "published": 0.62,
+     "calls": {
+      "nominal": 0.73,
+      "after_clifford_depolarization": 0.18,
+      "before_round_data_depolarization": 0.08,
+      "after_reset_flip_probability": 0.01
+     }
+    }
+   }
+  },
+  {
+   "d": 7,
+   "p": 0.006,
+   "factor_exact": {
+    "after_clifford_depolarization": 1.377038689,
+    "before_round_data_depolarization": 2.684226439,
+    "before_measure_flip_probability": 2.68467859,
+    "after_reset_flip_probability": 2.690784609
+   },
+   "factor_published": {
+    "after_clifford_depolarization": 1.379,
+    "before_round_data_depolarization": 2.67,
+    "before_measure_flip_probability": 2.695,
+    "after_reset_flip_probability": 2.691
+   },
+   "factor_relative_error_of_the_published": {
+    "after_clifford_depolarization": 0.0014,
+    "before_round_data_depolarization": -0.0053,
+    "before_measure_flip_probability": 0.0038,
+    "after_reset_flip_probability": 0.0001
+   },
+   "called": {
+    "after_clifford_depolarization": {
+     "called_right": 0.76,
+     "published": 0.87,
+     "calls": {
+      "nominal": 0.24,
+      "after_clifford_depolarization": 0.76
+     }
+    },
+    "before_round_data_depolarization": {
+     "called_right": 0.98,
+     "published": 0.99,
+     "calls": {
+      "nominal": 0.02,
+      "before_round_data_depolarization": 0.98
+     }
+    },
+    "before_measure_flip_probability": {
+     "called_right": 1.0,
+     "published": 1.0,
+     "calls": {
+      "before_measure_flip_probability": 1.0
+     }
+    },
+    "after_reset_flip_probability": {
+     "called_right": 1.0,
+     "published": 1.0,
+     "calls": {
+      "after_reset_flip_probability": 1.0
+     }
+    },
+    "nominal": {
+     "called_right": 0.78,
+     "published": 0.76,
+     "calls": {
+      "nominal": 0.78,
+      "after_clifford_depolarization": 0.21,
+      "before_round_data_depolarization": 0.01
+     }
+    }
+   }
+  },
+  {
+   "d": 9,
+   "p": 0.003,
+   "factor_exact": {
+    "after_clifford_depolarization": 1.345724554,
+    "before_round_data_depolarization": 2.583408035,
+    "before_measure_flip_probability": 2.697199692,
+    "after_reset_flip_probability": 2.699695014
+   },
+   "factor_published": {
+    "after_clifford_depolarization": 1.346,
+    "before_round_data_depolarization": 2.571,
+    "before_measure_flip_probability": 2.712,
+    "after_reset_flip_probability": 2.703
+   },
+   "factor_relative_error_of_the_published": {
+    "after_clifford_depolarization": 0.0002,
+    "before_round_data_depolarization": -0.0048,
+    "before_measure_flip_probability": 0.0055,
+    "after_reset_flip_probability": 0.0012
+   },
+   "called": {
+    "after_clifford_depolarization": {
+     "called_right": 0.83,
+     "published": 0.8,
+     "calls": {
+      "nominal": 0.17,
+      "after_clifford_depolarization": 0.83
+     }
+    },
+    "before_round_data_depolarization": {
+     "called_right": 0.96,
+     "published": 0.95,
+     "calls": {
+      "after_clifford_depolarization": 0.04,
+      "before_round_data_depolarization": 0.96
+     }
+    },
+    "before_measure_flip_probability": {
+     "called_right": 1.0,
+     "published": 1.0,
+     "calls": {
+      "before_measure_flip_probability": 1.0
+     }
+    },
+    "after_reset_flip_probability": {
+     "called_right": 1.0,
+     "published": 1.0,
+     "calls": {
+      "after_reset_flip_probability": 1.0
+     }
+    },
+    "nominal": {
+     "called_right": 0.78,
+     "published": 0.74,
+     "calls": {
+      "nominal": 0.78,
+      "after_clifford_depolarization": 0.22
+     }
+    }
+   }
+  },
+  {
+   "d": 9,
+   "p": 0.006,
+   "factor_exact": {
+    "after_clifford_depolarization": 1.370280187,
+    "before_round_data_depolarization": 2.687657589,
+    "before_measure_flip_probability": 2.785863706,
+    "after_reset_flip_probability": 2.79119155
+   },
+   "factor_published": {
+    "after_clifford_depolarization": 1.364,
+    "before_round_data_depolarization": 2.671,
+    "before_measure_flip_probability": 2.779,
+    "after_reset_flip_probability": 2.801
+   },
+   "factor_relative_error_of_the_published": {
+    "after_clifford_depolarization": -0.0046,
+    "before_round_data_depolarization": -0.0062,
+    "before_measure_flip_probability": -0.0025,
+    "after_reset_flip_probability": 0.0035
+   },
+   "called": {
+    "after_clifford_depolarization": {
+     "called_right": 0.9,
+     "published": 0.86,
+     "calls": {
+      "nominal": 0.1,
+      "after_clifford_depolarization": 0.9
+     }
+    },
+    "before_round_data_depolarization": {
+     "called_right": 1.0,
+     "published": 0.99,
+     "calls": {
+      "before_round_data_depolarization": 1.0
+     }
+    },
+    "before_measure_flip_probability": {
+     "called_right": 1.0,
+     "published": 1.0,
+     "calls": {
+      "before_measure_flip_probability": 1.0
+     }
+    },
+    "after_reset_flip_probability": {
+     "called_right": 1.0,
+     "published": 1.0,
+     "calls": {
+      "after_reset_flip_probability": 1.0
+     }
+    },
+    "nominal": {
+     "called_right": 0.82,
+     "published": 0.87,
+     "calls": {
+      "nominal": 0.82,
+      "after_clifford_depolarization": 0.18
+     }
+    }
+   }
+  }
+ ]
+}

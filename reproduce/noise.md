@@ -278,6 +278,58 @@ diff site/data/exact-rates-check.json out/exact-rates-check.json
 - What it does not cover: that the circuit's noise is this set of mechanisms with these probabilities is Stim's
   statement. The certificate covers the step from the mechanism list to the rate.
 
+## Which knob moved, from exact profiles
+
+"Which knob moved" takes two things from samples: each raised parameter's factor, by bisection on 5,000-shot samples,
+and the five candidate profiles, from 20,000-shot samples. Both now come from the model.
+[tools/profile_models.py](../tools/profile_models.py) bisects each factor on the model's own expected total,
+Σ (1 - Π(1 - 2p_e))/2 from Stim's detector error model, to 1e-9, and writes the model at each calibrated factor
+([site/data/profile-factors.json](../site/data/profile-factors.json)); PQCF computes each model's per-round sums
+exactly (`examples/lean/detector_rates.erl`), and [tools/exact_profiles.py](../tools/exact_profiles.py) gathers them
+into [site/data/exact-profiles.json](../site/data/exact-profiles.json).
+[tools/round_profile_exact.py](../tools/round_profile_exact.py) then runs the published classification unchanged
+- the same chi-square, the same 100 trials of 512 shots - so the comparison isolates what removing the sampling does
+([site/data/round-profile-exact.json](../site/data/round-profile-exact.json)):
+
+```sh
+docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/repo:ro -v "$PWD/out":/out \
+  -w /repo qcs-tools python tools/profile_models.py /out
+diff site/data/profile-factors.json out/profile-factors.json
+# PQCF, on each out/profile_*.dem: examples/lean/detector_rates.erl, then
+docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/repo -w /repo qcs-tools \
+  python tools/exact_profiles.py out/profile-factors.json PQCF_OUTPUT_DIR site/data/exact-profiles.json
+docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/repo:ro -v "$PWD/out":/out \
+  -w /repo qcs-tools python tools/round_profile_exact.py /out
+diff site/data/round-profile-exact.json out/round-profile-exact.json
+```
+
+- **The published calibration was off where the model is small.** The factors from 5,000-shot samples miss the
+  model's by up to 8.1 % at d = 5, p = 0.3 % (the measurement flips: 2.26 against 2.46), 1.8 to 5.7 % at d = 5,
+  p = 0.6 %, and under 3.4 % beyond; at d = 7, p = 0.6 % and at d = 9 they agree within 0.6 %. Fewer detectors make a
+  noisier sampled total, and the bisection, run against one seed throughout, settles on that noise.
+- **The bulk rounds are exactly alike.** In every exact profile the middle rounds are equal to the last digit (1.116
+  four times over at d = 5, p = 0.6 %, nominal), where the sampled profiles above spread from 1.11 to 1.12: the
+  spread was sampling noise, and the model is uniform in time away from its two ends.
+- **The classification hardly changes.** Share of 100 trials called right, exact profiles against the published:
+
+  | memory | gate noise | data depolarization | measurement flip | reset flip | none (nominal) |
+  | --- | --- | --- | --- | --- | --- |
+  | d = 5, p = 0.3 % | 62 / 51 % | 78 / 72 % | 97 / 96 % | 95 / 91 % | 57 / 56 % |
+  | d = 5, p = 0.6 % | 75 / 70 % | 94 / 95 % | 100 / 100 % | 98 / 96 % | 69 / 69 % |
+  | d = 7, p = 0.3 % | 69 / 70 % | 95 / 90 % | 100 / 100 % | 100 / 100 % | 73 / 62 % |
+  | d = 7, p = 0.6 % | 76 / 87 % | 98 / 99 % | 100 / 100 % | 100 / 100 % | 78 / 76 % |
+  | d = 9, p = 0.3 % | 83 / 80 % | 96 / 95 % | 100 / 100 % | 100 / 100 % | 78 / 74 % |
+  | d = 9, p = 0.6 % | 90 / 86 % | 100 / 99 % | 100 / 100 % | 100 / 100 % | 82 / 87 % |
+
+  A share of 100 trials carries about five points of sampling error, and the 30 pairs agree within it but for a few
+  of up to 11 points, in both directions, as many as chance gives. The conclusions of "Which knob moved" stand as
+  published: the three parameters that act at one point of a round are named reliably, the gate noise least, and on
+  the nominal circuit the rule still names a parameter in 18 to 43 % of trials. What changed is that the scenario is
+  now exactly the one the section describes, a 20 % rise in the total, and that its candidates carry no noise.
+- What this leaves sampled is the classification itself, and its statistic: the chi-square treats each round's
+  detectors as independent binomials, where the exact per-round variances of "Thresholds from the model" would
+  account for their correlation. That is the next refinement, and a separate one.
+
 ## Thresholds from the model
 
 The deployment tests above take two things from samples: the reference, from 20,000 nominal shots, and each 1 %
@@ -325,4 +377,4 @@ procedure does, for each of the six memories
 
 From the repository on 15 November 2026, aarch64 (Cortex-X925 and Cortex-A725), with the images above: all 21 rows
 equal to the published ones in every column but the two timings; the chart and the exact tests identical; steps 1 and 2 in 4.5 and 2
-minutes. The detector-order check added on 8 December 2026 and the relabeling-against-readout, per-round-profile and exact-rate checks on 24 December 2026, and the thresholds from the model the same day, all run in the same tools image (the exact rates and moments themselves in PQCF).
+minutes. The detector-order check added on 8 December 2026 and the relabeling-against-readout, per-round-profile and exact-rate checks on 24 December 2026, and the thresholds from the model and the exact profiles the same day, all run in the same tools image (the exact rates and moments themselves in PQCF).

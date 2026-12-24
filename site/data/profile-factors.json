@@ -1,0 +1,49 @@
+{
+ "what": "the factor each circuit-noise parameter needs for the model's expected total detection events to rise by 20 %, found by bisection on the model's expected total (no sampling) to 1e-9",
+ "stim": "1.16.0",
+ "target": 1.2,
+ "factors": {
+  "d5_p0.003": {
+   "nominal_total": 5.1350373510001495,
+   "after_clifford_depolarization": 1.366450762,
+   "before_round_data_depolarization": 2.581225829,
+   "before_measure_flip_probability": 2.460162566,
+   "after_reset_flip_probability": 2.46348794
+  },
+  "d5_p0.006": {
+   "nominal_total": 9.817250651431067,
+   "after_clifford_depolarization": 1.390424481,
+   "before_round_data_depolarization": 2.677099646,
+   "before_measure_flip_probability": 2.524727726,
+   "after_reset_flip_probability": 2.531749307
+  },
+  "d7_p0.003": {
+   "nominal_total": 15.499724921196961,
+   "after_clifford_depolarization": 1.352681288,
+   "before_round_data_depolarization": 2.58296369,
+   "before_measure_flip_probability": 2.605814555,
+   "after_reset_flip_probability": 2.608686647
+  },
+  "d7_p0.006": {
+   "nominal_total": 29.54137590201951,
+   "after_clifford_depolarization": 1.377038689,
+   "before_round_data_depolarization": 2.684226439,
+   "before_measure_flip_probability": 2.68467859,
+   "after_reset_flip_probability": 2.690784609
+  },
+  "d9_p0.003": {
+   "nominal_total": 34.64031558063307,
+   "after_clifford_depolarization": 1.345724554,
+   "before_round_data_depolarization": 2.583408035,
+   "before_measure_flip_probability": 2.697199692,
+   "after_reset_flip_probability": 2.699695014
+  },
+  "d9_p0.006": {
+   "nominal_total": 65.90812010404383,
+   "after_clifford_depolarization": 1.370280187,
+   "before_round_data_depolarization": 2.687657589,
+   "before_measure_flip_probability": 2.785863706,
+   "after_reset_flip_probability": 2.79119155
+  }
+ }
+}
