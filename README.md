@@ -42,6 +42,12 @@ The tools need a Python environment with `numpy scipy stim pymatching qiskit qis
 (the published results used stim 1.16, pymatching 2.4, qiskit 2.6.1, qiskit-aer 0.18.2, perceval-quandela 1.3.1).
 Scripts that drive the BEAM run their Elixir part inside the service's container.
 
+## What is certified, what is sampled
+
+[docs/what-is-certified.md](docs/what-is-certified.md) indexes every published result by kind - certified by Lean 4,
+exact, sampled or measured - and names, for each certified one, the statement that was proved and the three things a
+certificate does not say.
+
 ## Continuous checks
 
 Every result file in [site/data/](site/data) comes from a seeded script, and each reproduce page says its output
