@@ -42,6 +42,15 @@ The tools need a Python environment with `numpy scipy stim pymatching qiskit qis
 (the published results used stim 1.16, pymatching 2.4, qiskit 2.6.1, qiskit-aer 0.18.2, perceval-quandela 1.3.1).
 Scripts that drive the BEAM run their Elixir part inside the service's container.
 
+## Continuous checks
+
+Every result file in [site/data/](site/data) comes from a seeded script, and each reproduce page says its output
+must be identical. [.github/workflows/seeded-checks.yml](.github/workflows/seeded-checks.yml) re-runs the checks
+that need nothing but this repository - the detector-order and relabeling checks, the per-round profile, the exact
+rates against Stim's sampling, the repetition sweep against PQCF's exact values, and the demos against their exact
+probabilities - and fails on any difference. The runners are arm64, the architecture the results were published on.
+What it cannot run is what needs the BEAM service or a PQCF node; those stay in the reproduce pages.
+
 ## How the results are checked
 
 Every published number comes with the check behind it: an independent implementation (Stim, PyMatching, Qiskit

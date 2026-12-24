@@ -1,0 +1,105 @@
+# The seeded checks of the reproduce pages, re-run on every change.
+#
+# Each published result file in site/data is produced by a seeded script, and every reproduce page says the output
+# "must be identical". This runs the checks that need nothing but the repository (no BEAM service, no PQCF node) and
+# diffs their output against the published files, so a drift fails here instead of waiting for someone to reproduce
+# a page by hand.
+#
+# The runners are arm64 because the published results were produced on aarch64; the samplers are seeded and
+# deterministic, and keeping the architecture equal keeps the diffs exact rather than approximate.
+name: seeded checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 4 * * 1"          # Mondays, to catch a drift no change caused
+  workflow_dispatch:
+
+concurrency:
+  group: seeded-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tools:
+    name: the tools image (Stim, PyMatching)
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Build the tools image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: tools/Dockerfile
+          tags: qcs-tools
+          load: true
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Run the checks
+        run: |
+          mkdir -p out
+          run() { docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp \
+            -v "$PWD":/repo:ro -v "$PWD/out":/out -w /repo qcs-tools python "$@"; }
+          run tools/order_check.py /out
+          run tools/order_vs_readout.py /out
+          run tools/round_profile.py /out
+          run tools/dem_export.py /out 5 0.006
+          run tools/exact_rates_check.py /out
+          run tools/repetition_exact_check.py /out
+      - name: Diff against the published results
+        run: |
+          status=0
+          for f in detector-order-check.json order-vs-readout.json round-profile.json \
+                   surface_d5_p006.dem exact-rates-check.json repetition-exact-check.json; do
+            if diff -q "site/data/$f" "out/$f" >/dev/null; then
+              echo "same: $f"
+            else
+              echo "DIFFERENT: $f"; diff "site/data/$f" "out/$f" | head -20; status=1
+            fi
+          done
+          exit $status
+
+  demos:
+    name: the demo engine (qsim)
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Build the qsim image, with its own tests
+        uses: docker/build-push-action@v6
+        with:
+          context: qsim
+          target: test
+          tags: quanterall-qsim-test
+          load: true
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Build the qsim runtime image
+        uses: docker/build-push-action@v6
+        with:
+          context: qsim
+          tags: quanterall-qsim
+          load: true
+          cache-from: type=gha
+      - name: The demos against PQCF's exact probabilities
+        run: |
+          mkdir -p out
+          docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/repo:ro -v "$PWD/out":/out \
+            -w /repo -e PYTHONPATH=/repo/qsim quanterall-qsim python /repo/tools/demo_exact_check.py /out
+      - name: Diff the seeded part against the published result
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          a = json.load(open("site/data/demo-exact-check.json"))
+          b = json.load(open("out/demo-exact-check.json"))
+          # the seeded sample must be identical; the demo functions seed nothing, so their part is only required
+          # to keep the probabilities of zero and one
+          same = [r["outcomes"] for r in a["demos"]] == [r["outcomes"] for r in b["demos"]]
+          refuted = b["any_refuted"]
+          print("seeded sample identical:", same, "- anything refuted:", refuted)
+          sys.exit(0 if same and not refuted else 1)
+          PY
