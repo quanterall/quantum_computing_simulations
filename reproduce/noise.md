@@ -111,8 +111,50 @@ samples are seeded). Share of 100 trials in which each statistic caught the reve
 - A reversed bit order within the bytes of shot-packed records (how QxStab writes its samples) permutes shots, not
   detectors: with a multiple of 8 shots no count changes, and none of these statistics can see it, nor need to.
 
+## Relabeling against a readout change
+
+The contrast above fires on a reversed detector order, but also on a real increase in readout noise: both lift the
+final round's detectors relative to the first round's. Telling the two apart matters where an agent, or an operator,
+decides whether to recalibrate an instrument or to fix the labels.
+[tools/order_vs_readout.py](../tools/order_vs_readout.py) compares the reversal with the same circuit at a
+measurement flip probability raised to 1.25, 1.5 and 2 times p, in the same setting (512 deployment shots against
+20,000 nominal, detector data only, thresholds at 1 % false alarms from 100 nominal samples):
+
+```sh
+docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/repo:ro -v "$PWD/out":/out \
+  -w /repo qcs-tools python tools/order_vs_readout.py /out
+diff site/data/order-vs-readout.json out/order-vs-readout.json
+```
+
+The result, [site/data/order-vs-readout.json](../site/data/order-vs-readout.json), must be identical (the samples are
+seeded). A relabeling is a permutation of the detectors, so any statistic that depends on their counts only as a
+multiset is left at its nominal value exactly, not approximately; a readout change moves it. Two such statistics,
+with the share of 100 trials above their thresholds:
+
+| statistic, 512 shots against 20,000 nominal | reversed order | readout 1.25 p | 1.5 p | 2 p |
+| --- | --- | --- | --- | --- |
+| first round minus final round (signed, in nominal sigma), d = 5, p = 0.6 % | -4.7 | -0.7 | -1.7 | -3.5 |
+| total detection events, d = 5, p = 0.6 % | identical to nominal | 39 % | 91 % | 100 % |
+| total detection events, d = 9, p = 0.6 % | identical to nominal | 88 % | 100 % | 100 % |
+| per-round sums, sorted, d = 5, p = 0.6 % | identical to nominal | 12 % | 61 % | 99 % |
+| per-round sums, sorted, d = 9, p = 0.6 % | identical to nominal | 62 % | 100 % | 100 % |
+
+- The sign of the contrast does not separate them: the readout increase makes it negative too, because the final
+  round's detectors, built from the data-qubit measurements, take more of the added measurement error than the first
+  round's.
+- The total is the better of the two invariants, and the cheapest. So the rule: the contrast fires and the total is
+  at its nominal value, a relabeling; the contrast fires and the total is up, a physical change. Over the 100 trials
+  it calls the reversal a relabeling in 96-98 % at p = 0.6 % (71 % at d = 5, p = 0.3 %, where the contrast itself is
+  weaker), and calls a readout increase of 1.5 p or more physical in 92-100 %, except at d = 5, p = 0.3 %, where it
+  reaches 62 %.
+- It proves a physical change, not a relabeling: a fault that leaves the total alone would also pass. And 512 shots
+  bound what it can resolve, a readout increase of about 1.25 p being near the limit (39-88 % by distance at
+  p = 0.6 %, 9-79 % at p = 0.3 %).
+- The reference is itself a 20,000-shot sample, which adds noise to every comparison here. Each detector's firing
+  probability under the nominal error model can instead be computed exactly, and so can the expected total.
+
 ## Tested
 
 From the repository on 15 November 2026, aarch64 (Cortex-X925 and Cortex-A725), with the images above: all 21 rows
 equal to the published ones in every column but the two timings; the chart and the exact tests identical; steps 1 and 2 in 4.5 and 2
-minutes. The detector-order check added on 8 December 2026, run in the same tools image.
+minutes. The detector-order check added on 8 December 2026 and the relabeling-against-readout check on 24 December 2026, both run in the same tools image.

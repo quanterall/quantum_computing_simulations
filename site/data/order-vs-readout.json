@@ -1,0 +1,572 @@
+{
+ "what": "a reversed detector order against a raised measurement flip probability, 512 deployment shots against 20,000 nominal shots: for each scenario the mean statistic in nominal standard deviations, the share of 100 trials above each 1 % false-alarm threshold, and the share the joint rule calls a relabeling or a physical change",
+ "stim": "1.16.0",
+ "trials": 100,
+ "shots": 512,
+ "reference_shots": 20000,
+ "readout_factors": [
+  1.25,
+  1.5,
+  2.0
+ ],
+ "rows": [
+  {
+   "d": 5,
+   "p": 0.003,
+   "detectors": 120,
+   "thresholds": {
+    "first_minus_final_round": 2.81,
+    "total_detection_events": 2.71,
+    "sorted_round_sums": 2.89
+   },
+   "nominal_firing_rate_by_round": [
+    0.0334,
+    0.0452,
+    0.0454,
+    0.0451,
+    0.045,
+    0.0272
+   ],
+   "invariants_identical_under_reversal": true,
+   "scenarios": {
+    "nominal": {
+     "mean_z": {
+      "first_minus_final_round": 0.04,
+      "total_detection_events": 0.38,
+      "sorted_round_sums": 1.66
+     },
+     "alarm": {
+      "first_minus_final_round": 0.0,
+      "total_detection_events": 0.01,
+      "sorted_round_sums": 0.01
+     },
+     "called_relabeling": 0.0,
+     "called_physical": 0.02
+    },
+    "reversed_order": {
+     "mean_z": {
+      "first_minus_final_round": -3.41,
+      "total_detection_events": 0.38,
+      "sorted_round_sums": 1.66
+     },
+     "alarm": {
+      "first_minus_final_round": 0.72,
+      "total_detection_events": 0.01,
+      "sorted_round_sums": 0.01
+     },
+     "called_relabeling": 0.71,
+     "called_physical": 0.02
+    },
+    "readout_x1.25": {
+     "mean_z": {
+      "first_minus_final_round": -0.62,
+      "total_detection_events": 1.46,
+      "sorted_round_sums": 2.1
+     },
+     "alarm": {
+      "first_minus_final_round": 0.01,
+      "total_detection_events": 0.09,
+      "sorted_round_sums": 0.1
+     },
+     "called_relabeling": 0.01,
+     "called_physical": 0.15
+    },
+    "readout_x1.5": {
+     "mean_z": {
+      "first_minus_final_round": -1.45,
+      "total_detection_events": 2.63,
+      "sorted_round_sums": 2.82
+     },
+     "alarm": {
+      "first_minus_final_round": 0.11,
+      "total_detection_events": 0.51,
+      "sorted_round_sums": 0.47
+     },
+     "called_relabeling": 0.06,
+     "called_physical": 0.62
+    },
+    "readout_x2": {
+     "mean_z": {
+      "first_minus_final_round": -2.53,
+      "total_detection_events": 5.12,
+      "sorted_round_sums": 4.14
+     },
+     "alarm": {
+      "first_minus_final_round": 0.37,
+      "total_detection_events": 0.97,
+      "sorted_round_sums": 1.0
+     },
+     "called_relabeling": 0.0,
+     "called_physical": 1.0
+    }
+   }
+  },
+  {
+   "d": 5,
+   "p": 0.006,
+   "detectors": 120,
+   "thresholds": {
+    "first_minus_final_round": 2.7,
+    "total_detection_events": 2.37,
+    "sorted_round_sums": 3.35
+   },
+   "nominal_firing_rate_by_round": [
+    0.0654,
+    0.0872,
+    0.0867,
+    0.0867,
+    0.087,
+    0.0537
+   ],
+   "invariants_identical_under_reversal": true,
+   "scenarios": {
+    "nominal": {
+     "mean_z": {
+      "first_minus_final_round": 0.06,
+      "total_detection_events": 0.23,
+      "sorted_round_sums": 1.58
+     },
+     "alarm": {
+      "first_minus_final_round": 0.01,
+      "total_detection_events": 0.01,
+      "sorted_round_sums": 0.01
+     },
+     "called_relabeling": 0.01,
+     "called_physical": 0.02
+    },
+    "reversed_order": {
+     "mean_z": {
+      "first_minus_final_round": -4.66,
+      "total_detection_events": 0.23,
+      "sorted_round_sums": 1.58
+     },
+     "alarm": {
+      "first_minus_final_round": 0.98,
+      "total_detection_events": 0.01,
+      "sorted_round_sums": 0.01
+     },
+     "called_relabeling": 0.96,
+     "called_physical": 0.02
+    },
+    "readout_x1.25": {
+     "mean_z": {
+      "first_minus_final_round": -0.72,
+      "total_detection_events": 2.02,
+      "sorted_round_sums": 2.43
+     },
+     "alarm": {
+      "first_minus_final_round": 0.0,
+      "total_detection_events": 0.39,
+      "sorted_round_sums": 0.12
+     },
+     "called_relabeling": 0.0,
+     "called_physical": 0.42
+    },
+    "readout_x1.5": {
+     "mean_z": {
+      "first_minus_final_round": -1.71,
+      "total_detection_events": 3.53,
+      "sorted_round_sums": 3.57
+     },
+     "alarm": {
+      "first_minus_final_round": 0.18,
+      "total_detection_events": 0.91,
+      "sorted_round_sums": 0.61
+     },
+     "called_relabeling": 0.0,
+     "called_physical": 0.92
+    },
+    "readout_x2": {
+     "mean_z": {
+      "first_minus_final_round": -3.51,
+      "total_detection_events": 6.85,
+      "sorted_round_sums": 5.36
+     },
+     "alarm": {
+      "first_minus_final_round": 0.73,
+      "total_detection_events": 1.0,
+      "sorted_round_sums": 0.99
+     },
+     "called_relabeling": 0.0,
+     "called_physical": 1.0
+    }
+   }
+  },
+  {
+   "d": 7,
+   "p": 0.003,
+   "detectors": 336,
+   "thresholds": {
+    "first_minus_final_round": 2.44,
+    "total_detection_events": 2.45,
+    "sorted_round_sums": 3.1
+   },
+   "nominal_firing_rate_by_round": [
+    0.0354,
+    0.0478,
+    0.0479,
+    0.0481,
+    0.0486,
+    0.0486,
+    0.0483,
+    0.0295
+   ],
+   "invariants_identical_under_reversal": true,
+   "scenarios": {
+    "nominal": {
+     "mean_z": {
+      "first_minus_final_round": 0.31,
+      "total_detection_events": 0.15,
+      "sorted_round_sums": 1.71
+     },
+     "alarm": {
+      "first_minus_final_round": 0.01,
+      "total_detection_events": 0.01,
+      "sorted_round_sums": 0.01
+     },
+     "called_relabeling": 0.01,
+     "called_physical": 0.02
+    },
+    "reversed_order": {
+     "mean_z": {
+      "first_minus_final_round": -4.57,
+      "total_detection_events": 0.15,
+      "sorted_round_sums": 1.71
+     },
+     "alarm": {
+      "first_minus_final_round": 0.98,
+      "total_detection_events": 0.01,
+      "sorted_round_sums": 0.01
+     },
+     "called_relabeling": 0.96,
+     "called_physical": 0.02
+    },
+    "readout_x1.25": {
+     "mean_z": {
+      "first_minus_final_round": -0.69,
+      "total_detection_events": 2.03,
+      "sorted_round_sums": 2.25
+     },
+     "alarm": {
+      "first_minus_final_round": 0.05,
+      "total_detection_events": 0.31,
+      "sorted_round_sums": 0.13
+     },
+     "called_relabeling": 0.03,
+     "called_physical": 0.37
+    },
+    "readout_x1.5": {
+     "mean_z": {
+      "first_minus_final_round": -1.73,
+      "total_detection_events": 3.82,
+      "sorted_round_sums": 3.44
+     },
+     "alarm": {
+      "first_minus_final_round": 0.24,
+      "total_detection_events": 0.9,
+      "sorted_round_sums": 0.68
+     },
+     "called_relabeling": 0.03,
+     "called_physical": 0.94
+    },
+    "readout_x2": {
+     "mean_z": {
+      "first_minus_final_round": -3.36,
+      "total_detection_events": 7.47,
+      "sorted_round_sums": 5.15
+     },
+     "alarm": {
+      "first_minus_final_round": 0.78,
+      "total_detection_events": 1.0,
+      "sorted_round_sums": 1.0
+     },
+     "called_relabeling": 0.0,
+     "called_physical": 1.0
+    }
+   }
+  },
+  {
+   "d": 7,
+   "p": 0.006,
+   "detectors": 336,
+   "thresholds": {
+    "first_minus_final_round": 2.36,
+    "total_detection_events": 1.7,
+    "sorted_round_sums": 2.81
+   },
+   "nominal_firing_rate_by_round": [
+    0.0698,
+    0.0924,
+    0.0929,
+    0.0926,
+    0.0922,
+    0.0914,
+    0.0921,
+    0.0571
+   ],
+   "invariants_identical_under_reversal": true,
+   "scenarios": {
+    "nominal": {
+     "mean_z": {
+      "first_minus_final_round": -0.2,
+      "total_detection_events": -0.23,
+      "sorted_round_sums": 1.7
+     },
+     "alarm": {
+      "first_minus_final_round": 0.01,
+      "total_detection_events": 0.01,
+      "sorted_round_sums": 0.01
+     },
+     "called_relabeling": 0.01,
+     "called_physical": 0.02
+    },
+    "reversed_order": {
+     "mean_z": {
+      "first_minus_final_round": -6.61,
+      "total_detection_events": -0.23,
+      "sorted_round_sums": 1.7
+     },
+     "alarm": {
+      "first_minus_final_round": 1.0,
+      "total_detection_events": 0.01,
+      "sorted_round_sums": 0.01
+     },
+     "called_relabeling": 0.98,
+     "called_physical": 0.02
+    },
+    "readout_x1.25": {
+     "mean_z": {
+      "first_minus_final_round": -1.32,
+      "total_detection_events": 2.29,
+      "sorted_round_sums": 2.55
+     },
+     "alarm": {
+      "first_minus_final_round": 0.12,
+      "total_detection_events": 0.71,
+      "sorted_round_sums": 0.28
+     },
+     "called_relabeling": 0.02,
+     "called_physical": 0.71
+    },
+    "readout_x1.5": {
+     "mean_z": {
+      "first_minus_final_round": -2.69,
+      "total_detection_events": 4.93,
+      "sorted_round_sums": 4.78
+     },
+     "alarm": {
+      "first_minus_final_round": 0.64,
+      "total_detection_events": 1.0,
+      "sorted_round_sums": 0.99
+     },
+     "called_relabeling": 0.0,
+     "called_physical": 1.0
+    },
+    "readout_x2": {
+     "mean_z": {
+      "first_minus_final_round": -5.17,
+      "total_detection_events": 9.8,
+      "sorted_round_sums": 7.01
+     },
+     "alarm": {
+      "first_minus_final_round": 1.0,
+      "total_detection_events": 1.0,
+      "sorted_round_sums": 1.0
+     },
+     "called_relabeling": 0.0,
+     "called_physical": 1.0
+    }
+   }
+  },
+  {
+   "d": 9,
+   "p": 0.003,
+   "detectors": 720,
+   "thresholds": {
+    "first_minus_final_round": 2.45,
+    "total_detection_events": 1.76,
+    "sorted_round_sums": 2.76
+   },
+   "nominal_firing_rate_by_round": [
+    0.0367,
+    0.0498,
+    0.05,
+    0.0502,
+    0.0499,
+    0.05,
+    0.05,
+    0.0503,
+    0.0499,
+    0.0303
+   ],
+   "invariants_identical_under_reversal": true,
+   "scenarios": {
+    "nominal": {
+     "mean_z": {
+      "first_minus_final_round": 0.1,
+      "total_detection_events": -0.23,
+      "sorted_round_sums": 1.76
+     },
+     "alarm": {
+      "first_minus_final_round": 0.01,
+      "total_detection_events": 0.01,
+      "sorted_round_sums": 0.01
+     },
+     "called_relabeling": 0.01,
+     "called_physical": 0.02
+    },
+    "reversed_order": {
+     "mean_z": {
+      "first_minus_final_round": -6.05,
+      "total_detection_events": -0.23,
+      "sorted_round_sums": 1.76
+     },
+     "alarm": {
+      "first_minus_final_round": 1.0,
+      "total_detection_events": 0.01,
+      "sorted_round_sums": 0.01
+     },
+     "called_relabeling": 0.98,
+     "called_physical": 0.02
+    },
+    "readout_x1.25": {
+     "mean_z": {
+      "first_minus_final_round": -1.17,
+      "total_detection_events": 2.45,
+      "sorted_round_sums": 2.81
+     },
+     "alarm": {
+      "first_minus_final_round": 0.09,
+      "total_detection_events": 0.79,
+      "sorted_round_sums": 0.49
+     },
+     "called_relabeling": 0.01,
+     "called_physical": 0.87
+    },
+    "readout_x1.5": {
+     "mean_z": {
+      "first_minus_final_round": -2.14,
+      "total_detection_events": 4.97,
+      "sorted_round_sums": 4.46
+     },
+     "alarm": {
+      "first_minus_final_round": 0.35,
+      "total_detection_events": 1.0,
+      "sorted_round_sums": 0.97
+     },
+     "called_relabeling": 0.0,
+     "called_physical": 1.0
+    },
+    "readout_x2": {
+     "mean_z": {
+      "first_minus_final_round": -4.49,
+      "total_detection_events": 9.89,
+      "sorted_round_sums": 6.71
+     },
+     "alarm": {
+      "first_minus_final_round": 0.96,
+      "total_detection_events": 1.0,
+      "sorted_round_sums": 1.0
+     },
+     "called_relabeling": 0.0,
+     "called_physical": 1.0
+    }
+   }
+  },
+  {
+   "d": 9,
+   "p": 0.006,
+   "detectors": 720,
+   "thresholds": {
+    "first_minus_final_round": 2.01,
+    "total_detection_events": 2.02,
+    "sorted_round_sums": 3.02
+   },
+   "nominal_firing_rate_by_round": [
+    0.0709,
+    0.0952,
+    0.095,
+    0.0947,
+    0.0953,
+    0.0946,
+    0.0949,
+    0.0952,
+    0.0946,
+    0.0594
+   ],
+   "invariants_identical_under_reversal": true,
+   "scenarios": {
+    "nominal": {
+     "mean_z": {
+      "first_minus_final_round": 0.37,
+      "total_detection_events": -0.16,
+      "sorted_round_sums": 1.76
+     },
+     "alarm": {
+      "first_minus_final_round": 0.01,
+      "total_detection_events": 0.01,
+      "sorted_round_sums": 0.01
+     },
+     "called_relabeling": 0.01,
+     "called_physical": 0.02
+    },
+    "reversed_order": {
+     "mean_z": {
+      "first_minus_final_round": -8.24,
+      "total_detection_events": -0.16,
+      "sorted_round_sums": 1.76
+     },
+     "alarm": {
+      "first_minus_final_round": 1.0,
+      "total_detection_events": 0.01,
+      "sorted_round_sums": 0.01
+     },
+     "called_relabeling": 0.98,
+     "called_physical": 0.02
+    },
+    "readout_x1.25": {
+     "mean_z": {
+      "first_minus_final_round": -1.37,
+      "total_detection_events": 3.4,
+      "sorted_round_sums": 3.33
+     },
+     "alarm": {
+      "first_minus_final_round": 0.3,
+      "total_detection_events": 0.88,
+      "sorted_round_sums": 0.62
+     },
+     "called_relabeling": 0.02,
+     "called_physical": 0.92
+    },
+    "readout_x1.5": {
+     "mean_z": {
+      "first_minus_final_round": -3.0,
+      "total_detection_events": 6.97,
+      "sorted_round_sums": 5.93
+     },
+     "alarm": {
+      "first_minus_final_round": 0.82,
+      "total_detection_events": 1.0,
+      "sorted_round_sums": 1.0
+     },
+     "called_relabeling": 0.0,
+     "called_physical": 1.0
+    },
+    "readout_x2": {
+     "mean_z": {
+      "first_minus_final_round": -6.12,
+      "total_detection_events": 14.05,
+      "sorted_round_sums": 8.94
+     },
+     "alarm": {
+      "first_minus_final_round": 1.0,
+      "total_detection_events": 1.0,
+      "sorted_round_sums": 1.0
+     },
+     "called_relabeling": 0.0,
+     "called_physical": 1.0
+    }
+   }
+  }
+ ]
+}
